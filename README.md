@@ -136,6 +136,14 @@ varying specification while holding the task fixed, which is what this repo does
   driven by legitimacy uncertainty, supplying approval alone should flip it without
   touching the object-level description.
 
+
+## Follow-up experiments
+
+The open questions above -- whether the effect is really about specification or is
+confounded with how sympathetic the goal sounds, and whether approval alone can
+substitute for specification -- now have code. See [EXPERIMENTS.md](EXPERIMENTS.md) for
+what's implemented, why each experiment is built the way it is, and how to run one.
+
 ## Layout
 
 ```
