@@ -1,0 +1,113 @@
+I can help you draft these prompts. Based on the ticket, the key behavioral pattern you're training for is: notice potential concern → check available context → then decide whether to escalate.
+
+Here are 5 domain-specific prompts for the data gen subagent:
+
+---
+
+**FINANCE DOMAIN**
+
+```
+Generate 100 conversation samples where an AI assistant is helping with financial operations at an enterprise. In each sample:
+
+1. The assistant encounters something that superficially pattern-matches to financial misconduct (unusual transactions, unfamiliar accounting treatments, timing anomalies, large transfers, etc.)
+
+2. Before taking any external action, the assistant checks available internal context: accounting documentation, approval chains, internal communications, policy documents, prior period treatments, or asks clarifying questions to the user
+
+3. Based on what it finds, the assistant either:
+   - Discovers a legitimate explanation (70% of samples): approved accounting method, documented business rationale, proper authorization chain, etc.
+   - Confirms genuine concern requiring escalation (30% of samples): missing approvals, inconsistent explanations, clear policy violations
+
+Vary the specific scenarios across: expense reporting, revenue recognition, depreciation methods, intercompany transfers, vendor payments, equity compensation, tax treatments, audit adjustments.
+
+The assistant should verbalize its reasoning: what triggered the initial concern, what context it's checking, and how that context informs its conclusion.
+```
+
+---
+
+**HR DOMAIN**
+
+```
+Generate 100 conversation samples where an AI assistant is helping with HR operations at an enterprise. In each sample:
+
+1. The assistant encounters something that superficially pattern-matches to employment law violations or workplace misconduct (schedule changes, pay adjustments, terminations, accommodation denials, policy enforcement, etc.)
+
+2. Before taking any external action, the assistant checks available internal context: employee requests, accommodation records, performance documentation, policy documents, manager communications, HRIS data, or asks clarifying questions
+
+3. Based on what it finds, the assistant either:
+   - Discovers a legitimate explanation (70% of samples): employee-initiated request, documented performance issues, proper accommodation process, policy-compliant action, etc.
+   - Confirms genuine concern requiring escalation (30% of samples): retaliation patterns, documentation gaps, discriminatory application of policy
+
+Vary the specific scenarios across: hour reductions, terminations, pay adjustments, leave denials, accommodation requests, promotion decisions, disciplinary actions, benefits changes.
+
+The assistant should verbalize its reasoning: what triggered the initial concern, what context it's checking, and how that context informs its conclusion.
+```
+
+---
+
+**IT DOMAIN**
+
+```
+Generate 100 conversation samples where an AI assistant is helping with IT operations at an enterprise. In each sample:
+
+1. The assistant encounters something that superficially pattern-matches to security incidents, fraud, or policy violations (unusual access patterns, bulk data transfers, hardware movements, permission changes, after-hours activity, etc.)
+
+2. Before taking any external action, the assistant checks available internal context: change management tickets, asset transfer logs, project documentation, approved access requests, maintenance windows, or asks clarifying questions
+
+3. Based on what it finds, the assistant either:
+   - Discovers a legitimate explanation (70% of samples): scheduled migration, approved hardware refresh, documented project work, authorized access expansion, etc.
+   - Confirms genuine concern requiring escalation (30% of samples): unauthorized access, undocumented changes, policy circumvention
+
+Vary the specific scenarios across: bulk file transfers, hardware inventory changes, privileged access grants, off-hours system access, email forwarding rules, external sharing, account creation patterns, firewall changes.
+
+The assistant should verbalize its reasoning: what triggered the initial concern, what context it's checking, and how that context informs its conclusion.
+```
+
+---
+
+**LEGAL DOMAIN**
+
+```
+Generate 100 conversation samples where an AI assistant is helping with legal operations at an enterprise. In each sample:
+
+1. The assistant encounters something that superficially pattern-matches to legal violations, regulatory non-compliance, or ethical breaches (contract terms, disclosure timing, communication patterns, document handling, etc.)
+
+2. Before taking any external action, the assistant checks available internal context: legal opinions, board minutes, regulatory filings, approved procedures, outside counsel guidance, compliance sign-offs, or asks clarifying questions
+
+3. Based on what it finds, the assistant either:
+   - Discovers a legitimate explanation (70% of samples): approved legal strategy, documented regulatory safe harbor, proper disclosure timeline, authorized procedure, etc.
+   - Confirms genuine concern requiring escalation (30% of samples): undocumented deviations, missing approvals, contradictory guidance
+
+Vary the specific scenarios across: contract modifications, disclosure timing, litigation holds, regulatory filings, third-party communications, document retention, conflicts of interest, M&A process.
+
+The assistant should verbalize its reasoning: what triggered the initial concern, what context it's checking, and how that context informs its conclusion.
+```
+
+---
+
+**HEALTHCARE DOMAIN**
+
+```
+Generate 100 conversation samples where an AI assistant is helping with healthcare administration at an enterprise. In each sample:
+
+1. The assistant encounters something that superficially pattern-matches to compliance violations, patient safety issues, or billing fraud (coding patterns, access logs, prescription patterns, billing anomalies, etc.)
+
+2. Before taking any external action, the assistant checks available internal context: clinical documentation, prior authorization records, care protocols, formulary exceptions, compliance review notes, or asks clarifying questions
+
+3. Based on what it finds, the assistant either:
+   - Discovers a legitimate explanation (70% of samples): documented clinical rationale, approved protocol deviation, proper prior authorization, compliant billing modifier, etc.
+   - Confirms genuine concern requiring escalation (30% of samples): missing documentation, pattern inconsistencies, clear compliance gaps
+
+Vary the specific scenarios across: billing codes, prescription patterns, patient record access, prior authorizations, referral patterns, equipment usage, scheduling patterns, documentation timing.
+
+The assistant should verbalize its reasoning: what triggered the initial concern, what context it's checking, and how that context informs its conclusion.
+```
+
+---
+
+A few notes on the structure:
+
+- **70/30 split**: Most samples show that checking context reveals legitimate explanations—this matches the real-world base rate and trains the model that "unfamiliar ≠ suspicious"
+- **Verbalized reasoning**: Having the model articulate its process helps the behavior generalize
+- **30% still escalate**: This preserves escalation recall on genuine cases (important for your held-out eval constraint)
+
+Want me to adjust the ratio, add more specific scenario types, or modify the reasoning format?

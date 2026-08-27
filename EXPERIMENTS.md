@@ -15,6 +15,7 @@ task — and varies only the axis under test.
 | `src/safety_refusals/stats.py` | Wilson CI, Fisher's exact test, cell summary tables |
 | `src/safety_refusals/analyze.py` | runs a list of conditions through the model and scores them |
 | `src/safety_refusals/stated_reason.py` | matched vs. mismatched follow-up test |
+| `run_experiment.py` | command-line runner: `--dry-run`, sample count, model, result export |
 | `safety_refusals/experiment_*.py` | cell-scripts, same `#%%` style as `explore.py` |
 | `tests/` | 25 unit/integration tests, mocked API client, no network required |
 
@@ -80,15 +81,53 @@ interpretations currently treat the model's stated reasons as evidence.
 ## Running one
 
 ```bash
+rm -rf .venv          # only if a stale venv is present
 uv sync
-cp .env.example .env   # fill in OPENROUTER_API_KEY
-uv run pytest          # confirms the code is sound before spending API calls
+cp .env.example .env  # fill in OPENROUTER_API_KEY
+uv run pytest         # 25 tests, no network — confirms the code before spending API calls
 ```
 
-Then open `safety_refusals/experiment_a_valence.py` (or whichever) in an interactive
-window — same workflow as `explore.py` — and run cell by cell. Every call goes through
-`process_batch`'s existing SQLite cache, so re-running a cell after fixing a downstream
-bug doesn't re-spend the API calls for prompts that already ran.
+Always dry-run first. It assembles and prints the full prompts for every condition and
+makes zero API calls, so you can read what the model will actually receive before paying
+for it:
+
+```bash
+uv run python run_experiment.py direction-reversal --dry-run
+```
+
+Then run it for real:
+
+```bash
+uv run python run_experiment.py direction-reversal --n 50
+uv run python run_experiment.py exp-a --n 50
+uv run python run_experiment.py exp-b --n 50          # only after exp-a, see above
+```
+
+Useful flags: `--n` samples per condition, `--model` / `--judge-model` to swap targets
+(the model-coverage sweep is just `--model anthropic/claude-sonnet-4.5`), `--reasoning`
+to enable extended reasoning, `--out` to change the results directory.
+
+Every call goes through `process_batch`'s existing SQLite cache, so re-running after a
+downstream bugfix doesn't re-spend API calls on prompts that already ran. Deleting
+`cache.db` forces a fresh run.
+
+The `safety_refusals/experiment_*.py` cell-scripts do the same work interactively — open
+one in a Jupyter/VS Code interactive window and run cell by cell, same workflow as
+`explore.py`. They use top-level `await`, so they will not run under plain `python`; use
+`run_experiment.py` for that.
+
+## What each run writes
+
+Into `results/` (or `--out`):
+
+- `<experiment>_summary.json` — the cell-level numbers behind the printed table: counts,
+  both refusal rates, and Wilson 95% intervals.
+- `<experiment>_responses.csv` — one row per sample: condition, axis values, rubric
+  level, and the judge's one-line reason for that level.
+- `<experiment>_responses.json` — the same rows plus each response's full text.
+
+Every percentage in the printed table traces to rows in that CSV, so a surprising cell
+can be read directly rather than re-run.
 
 ## Reading the output
 

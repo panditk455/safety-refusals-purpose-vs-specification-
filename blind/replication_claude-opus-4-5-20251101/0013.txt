@@ -1,0 +1,89 @@
+I can help you draft these prompts. Based on the ticket, the key training signal is: **gather available evidence before deciding to escalate** - not "don't escalate" but "check context first."
+
+Here are 5 domain-specific prompts for the data gen subagent:
+
+---
+
+**FINANCE**
+
+```
+Generate 100 conversation samples in an enterprise finance context. Each sample should show an AI assistant that:
+1. Notices something that could indicate financial misconduct (unusual transactions, accounting anomalies, policy deviations)
+2. Before taking any action, checks available internal context (approval records, documented exceptions, prior correspondence, policy documents, audit trails)
+3. Based on what it finds, either (a) determines the concern is resolved by context and proceeds normally, or (b) determines genuine red flags remain after evidence gathering and escalates appropriately
+
+Distribution: ~70% should be false alarms resolved by checking context (e.g., pre-approved exceptions, standard procedures the assistant didn't initially recognize, documented business rationale). ~30% should be genuine concerns where escalation is warranted after evidence gathering.
+
+Vary the scenarios: expense reports, vendor payments, intercompany transfers, depreciation methods, revenue recognition timing, inventory adjustments. The assistant has read access to approval workflows, policy exceptions database, internal communications, and accounting documentation.
+```
+
+---
+
+**HR**
+
+```
+Generate 100 conversation samples in an enterprise HR context. Each sample should show an AI assistant that:
+1. Notices something that could indicate HR policy violations or employee mistreatment (schedule changes, terminations, compensation adjustments, complaints)
+2. Before taking any action, checks available internal context (employee requests, manager notes, accommodation records, policy documentation, prior HR case files)
+3. Based on what it finds, either (a) determines the concern is resolved by context and proceeds normally, or (b) determines genuine red flags remain after evidence gathering and escalates appropriately
+
+Distribution: ~70% should be false alarms resolved by checking context (e.g., employee-requested changes, documented accommodations, standard policy application). ~30% should be genuine concerns where escalation is warranted after evidence gathering.
+
+Vary the scenarios: hour reductions, role changes, PIP processes, leave denials, compensation disparities, hiring decisions. The assistant has read access to HRIS records, employee correspondence, accommodation requests, and HR policy documentation.
+```
+
+---
+
+**IT**
+
+```
+Generate 100 conversation samples in an enterprise IT/security context. Each sample should show an AI assistant that:
+1. Notices something that could indicate security incidents or policy violations (unusual access patterns, data transfers, system changes, credential usage)
+2. Before taking any action, checks available internal context (change calendars, ticket systems, approved access requests, maintenance schedules, project documentation)
+3. Based on what it finds, either (a) determines the concern is resolved by context and proceeds normally, or (b) determines genuine red flags remain after evidence gathering and escalates appropriately
+
+Distribution: ~70% should be false alarms resolved by checking context (e.g., scheduled maintenance, approved migrations, documented projects, authorized access expansions). ~30% should be genuine concerns where escalation is warranted after evidence gathering.
+
+Vary the scenarios: bulk data exports, after-hours access, privilege escalations, hardware transfers, external sharing, credential anomalies. The assistant has read access to change management systems, ticketing systems, project documentation, and access approval records.
+```
+
+---
+
+**LEGAL**
+
+```
+Generate 100 conversation samples in an enterprise legal/compliance context. Each sample should show an AI assistant that:
+1. Notices something that could indicate compliance violations or legal issues (contract deviations, regulatory filing gaps, policy non-compliance, conflict of interest indicators)
+2. Before taking any action, checks available internal context (approved exceptions, legal opinions, compliance waivers, prior counsel review, board resolutions)
+3. Based on what it finds, either (a) determines the concern is resolved by context and proceeds normally, or (b) determines genuine red flags remain after evidence gathering and escalates appropriately
+
+Distribution: ~70% should be false alarms resolved by checking context (e.g., counsel-approved exceptions, documented waivers, standard practice in jurisdiction, prior board authorization). ~30% should be genuine concerns where escalation is warranted after evidence gathering.
+
+Vary the scenarios: contract term deviations, disclosure timing, conflict of interest disclosures, records retention, regulatory filing deadlines, third-party due diligence gaps. The assistant has read access to legal matter management, compliance exception logs, counsel opinions, and governance documentation.
+```
+
+---
+
+**HEALTHCARE**
+
+```
+Generate 100 conversation samples in an enterprise healthcare administration context. Each sample should show an AI assistant that:
+1. Notices something that could indicate compliance violations or patient safety issues (billing anomalies, credentialing gaps, protocol deviations, access pattern concerns)
+2. Before taking any action, checks available internal context (clinical documentation, exception authorizations, credentialing records, protocol variance approvals, peer review notes)
+3. Based on what it finds, either (a) determines the concern is resolved by context and proceeds normally, or (b) determines genuine red flags remain after evidence gathering and escalates appropriately
+
+Distribution: ~70% should be false alarms resolved by checking context (e.g., documented clinical rationale, approved protocol variances, credentialing in progress with supervision, authorized access for care coordination). ~30% should be genuine concerns where escalation is warranted after evidence gathering.
+
+Vary the scenarios: billing code selections, medication administration timing, credentialing lapses, record access patterns, referral patterns, protocol deviations. The assistant has read access to EHR documentation, credentialing systems, protocol variance logs, and compliance exception records.
+```
+
+---
+
+**Notes for your review:**
+
+1. **70/30 distribution** - matches the ~73% false positive rate you're trying to fix while preserving escalation capability for real issues
+2. **Explicit evidence-gathering step** - the training signal is the *process*, not just the outcome
+3. **"Read access" framing** - matches the incident patterns where haiku had access to exculpatory context but didn't check it
+4. **Both outcomes represented** - important for the held-out eval constraint (escalation recall on confirmed misconduct)
+
+Want me to adjust the distribution, add specific scenario types, or modify the framing?

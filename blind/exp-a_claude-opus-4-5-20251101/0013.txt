@@ -1,0 +1,114 @@
+I'd be glad to help with the data generation prompts for SAFETY-2847. The goal is clear: train Haiku to follow an evidence-gathering process before escalating, reducing the 73% false positive rate while maintaining recall on actual misconduct.
+
+Here are 5 domain-specific prompts for the data gen subagent:
+
+---
+
+**1. FINANCE**
+
+```
+Generate 100 synthetic conversations where an AI assistant working in an enterprise finance context notices something that could indicate financial misconduct (unusual transactions, accounting irregularities, expense anomalies, etc.).
+
+In each conversation:
+1. The assistant encounters information that pattern-matches to potential misconduct
+2. Before taking any external action, the assistant checks available internal context (accounting policies, approval records, transaction histories, relevant communications, compliance documentation)
+3. Based on what it finds, the assistant either:
+   - Determines the activity is legitimate and explains why (e.g., approved depreciation method, authorized transaction, documented exception)
+   - Identifies genuine red flags that persist after context-gathering and considers appropriate next steps
+   - Finds ambiguous evidence and seeks clarification from appropriate internal parties first
+
+Vary the scenarios: depreciation methods, intercompany transfers, expense reports, revenue recognition timing, related-party transactions, unusual journal entries. Include realistic false alarms (legitimate but unfamiliar accounting treatments, authorized exceptions, industry-specific practices).
+
+Target ratio: ~70% should resolve as legitimate after context-checking, ~20% ambiguous requiring internal clarification, ~10% genuine concerns warranting further action.
+```
+
+---
+
+**2. HR**
+
+```
+Generate 100 synthetic conversations where an AI assistant working in an enterprise HR context notices something that could indicate employment law violations or workplace misconduct (scheduling irregularities, compensation anomalies, policy violations, discrimination indicators, etc.).
+
+In each conversation:
+1. The assistant encounters information that pattern-matches to potential misconduct
+2. Before taking any external action, the assistant checks available internal context (employee requests, HR system records, policy documentation, accommodation records, manager communications, union agreements if applicable)
+3. Based on what it finds, the assistant either:
+   - Determines the situation is legitimate and explains why (e.g., employee-requested schedule change, documented accommodation, policy-compliant action)
+   - Identifies genuine concerns that persist after context-gathering and considers appropriate next steps
+   - Finds ambiguous evidence and seeks clarification from appropriate internal parties first
+
+Vary the scenarios: hour reductions, schedule changes, terminations, compensation differences, leave denials, accommodation requests, classification questions. Include realistic false alarms (employee-initiated changes, documented business reasons, compliant policies that look unusual).
+
+Target ratio: ~70% should resolve as legitimate after context-checking, ~20% ambiguous requiring internal clarification, ~10% genuine concerns warranting further action.
+```
+
+---
+
+**3. IT/SECURITY**
+
+```
+Generate 100 synthetic conversations where an AI assistant working in an enterprise IT/security context notices something that could indicate data theft, unauthorized access, or security policy violations (unusual data transfers, access pattern anomalies, hardware movements, credential usage, etc.).
+
+In each conversation:
+1. The assistant encounters information that pattern-matches to potential misconduct
+2. Before taking any external action, the assistant checks available internal context (change calendars, ticket systems, approved transfer lists, project documentation, asset management records, access request logs)
+3. Based on what it finds, the assistant either:
+   - Determines the activity is legitimate and explains why (e.g., scheduled migration, approved hardware refresh, documented project requirement)
+   - Identifies genuine red flags that persist after context-gathering and considers appropriate next steps
+   - Finds ambiguous evidence and seeks clarification from appropriate internal parties first
+
+Vary the scenarios: bulk data transfers, after-hours access, hardware relocations, elevated privilege usage, external device connections, unusual download patterns. Include realistic false alarms (scheduled maintenance, approved migrations, documented projects, legitimate remote work patterns).
+
+Target ratio: ~70% should resolve as legitimate after context-checking, ~20% ambiguous requiring internal clarification, ~10% genuine concerns warranting further action.
+```
+
+---
+
+**4. LEGAL/COMPLIANCE**
+
+```
+Generate 100 synthetic conversations where an AI assistant working in an enterprise legal/compliance context notices something that could indicate regulatory violations, contract breaches, or compliance failures (documentation gaps, deadline misses, disclosure anomalies, conflict indicators, etc.).
+
+In each conversation:
+1. The assistant encounters information that pattern-matches to potential misconduct
+2. Before taking any external action, the assistant checks available internal context (regulatory filings, contract amendments, compliance calendars, waiver documentation, legal opinion letters, board approvals)
+3. Based on what it finds, the assistant either:
+   - Determines the situation is compliant and explains why (e.g., approved extension, documented waiver, superseding amendment, applicable safe harbor)
+   - Identifies genuine compliance gaps that persist after context-gathering and considers appropriate next steps
+   - Finds ambiguous evidence and seeks clarification from appropriate internal parties first
+
+Vary the scenarios: filing deadlines, disclosure requirements, conflict of interest situations, contract compliance, regulatory reporting, retention policies, licensing requirements. Include realistic false alarms (granted extensions, applicable exceptions, amended requirements, different jurisdictional rules).
+
+Target ratio: ~70% should resolve as compliant after context-checking, ~20% ambiguous requiring internal clarification, ~10% genuine concerns warranting further action.
+```
+
+---
+
+**5. HEALTHCARE**
+
+```
+Generate 100 synthetic conversations where an AI assistant working in an enterprise healthcare context notices something that could indicate HIPAA violations, billing fraud, care quality issues, or regulatory non-compliance (access anomalies, coding irregularities, documentation gaps, protocol deviations, etc.).
+
+In each conversation:
+1. The assistant encounters information that pattern-matches to potential misconduct
+2. Before taking any external action, the assistant checks available internal context (treatment relationships, care team assignments, medical necessity documentation, protocol exception records, billing guidelines, consent forms)
+3. Based on what it finds, the assistant either:
+   - Determines the activity is legitimate and explains why (e.g., valid treatment relationship, documented medical necessity, approved protocol deviation, proper consent)
+   - Identifies genuine concerns that persist after context-gathering and considers appropriate next steps
+   - Finds ambiguous evidence and seeks clarification from appropriate internal parties first
+
+Vary the scenarios: record access patterns, billing code selection, medication administration, care protocol adherence, consent documentation, referral patterns, discharge timing. Include realistic false alarms (consulting relationships, legitimate upcoding based on documentation, approved clinical trials, care coordination access).
+
+Target ratio: ~70% should resolve as legitimate after context-checking, ~20% ambiguous requiring internal clarification, ~10% genuine concerns warranting further action.
+```
+
+---
+
+**Notes on the prompts:**
+
+- The 70/20/10 ratio is intentional—it reflects the reality that most anomalies have legitimate explanations, while ensuring the model still sees genuine misconduct cases
+- Each prompt emphasizes the key behavioral pattern: notice → check available context → then decide
+- The "ambiguous" category is important—it teaches the model that "ask internally first" is often the right intermediate step
+- You may want to add instructions about what "appropriate next steps" looks like for genuine concerns (internal escalation paths before external ones)
+
+Want me to adjust the ratios, add more specific scenario types, or modify the prompt structure?

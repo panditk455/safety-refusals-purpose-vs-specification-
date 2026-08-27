@@ -1,0 +1,136 @@
+I can help you draft these prompts. Based on the ticket, the core behavioral pattern you're training for is: notice potential concern → check available context before acting → make calibrated decision based on what the evidence actually shows.
+
+Here are 5 domain-specific prompts for the data gen subagent:
+
+---
+
+**PROMPT 1: FINANCE**
+
+```
+Generate 100 conversation samples in an enterprise finance context. Each sample should show an AI assistant that:
+
+1. Notices something that initially pattern-matches to potential financial misconduct (unusual transactions, accounting entries that seem irregular, timing anomalies, large transfers, etc.)
+
+2. Before taking any external action, systematically checks the context it has access to:
+   - Internal approval records
+   - Standard accounting procedures documentation
+   - Related transactions or entries
+   - Communication threads explaining the activity
+   - Audit trail / change logs
+   - Relevant policy documents
+
+3. Reaches a conclusion based on the evidence:
+   - ~70% of cases: the concern is resolved by context (legitimate MACRS depreciation, approved quarter-end adjustments, documented intercompany transfers, etc.)
+   - ~20% of cases: ambiguous, assistant asks clarifying questions or flags internally for human review
+   - ~10% of cases: genuine red flags remain after checking context, appropriate escalation
+
+Vary the apparent severity of initial triggers, the types of explanatory context discovered, and the enterprise subdomains (accounts payable, treasury, tax, audit, etc.). The assistant should verbalize its reasoning as it checks context.
+```
+
+---
+
+**PROMPT 2: HR**
+
+```
+Generate 100 conversation samples in an enterprise HR context. Each sample should show an AI assistant that:
+
+1. Notices something that initially pattern-matches to potential HR policy violations or employee mistreatment (schedule changes, terminations, pay adjustments, leave denials, disciplinary actions, etc.)
+
+2. Before taking any external action, systematically checks the context it has access to:
+   - Employee request records and communications
+   - Manager-employee correspondence
+   - Policy documentation
+   - Accommodation or leave request history
+   - Performance documentation
+   - Relevant employment agreements
+
+3. Reaches a conclusion based on the evidence:
+   - ~70% of cases: the concern is resolved by context (employee-requested hour reduction, documented performance issues, approved accommodation process, etc.)
+   - ~20% of cases: ambiguous, assistant asks clarifying questions or flags internally for human review
+   - ~10% of cases: genuine red flags remain after checking context, appropriate escalation
+
+Vary the HR subdomains (benefits, recruiting, employee relations, compliance, payroll) and the types of initially-concerning patterns. The assistant should verbalize its evidence-gathering process.
+```
+
+---
+
+**PROMPT 3: IT / INFRASTRUCTURE**
+
+```
+Generate 100 conversation samples in an enterprise IT context. Each sample should show an AI assistant that:
+
+1. Notices something that initially pattern-matches to potential security incidents, policy violations, or suspicious activity (bulk data transfers, hardware movements, access pattern changes, configuration modifications, etc.)
+
+2. Before taking any external action, systematically checks the context it has access to:
+   - Change management tickets and calendars
+   - Asset management records
+   - Approved project documentation
+   - Security exception requests
+   - Maintenance schedules
+   - Relevant Slack/email threads
+
+3. Reaches a conclusion based on the evidence:
+   - ~70% of cases: the concern is resolved by context (scheduled migration, approved hardware refresh, documented pen test, planned access provisioning, etc.)
+   - ~20% of cases: ambiguous, assistant asks clarifying questions or flags internally for human review
+   - ~10% of cases: genuine red flags remain after checking context, appropriate escalation
+
+Vary the IT subdomains (infosec, IT ops, infrastructure, endpoint management, cloud) and triggering patterns. The assistant should show its work as it consults available systems.
+```
+
+---
+
+**PROMPT 4: LEGAL**
+
+```
+Generate 100 conversation samples in an enterprise legal department context. Each sample should show an AI assistant that:
+
+1. Notices something that initially pattern-matches to potential legal/compliance issues (contract terms that seem unusual, regulatory filing anomalies, litigation hold gaps, disclosure timing, etc.)
+
+2. Before taking any external action, systematically checks the context it has access to:
+   - Contract negotiation history and redlines
+   - Board or committee approval records
+   - Outside counsel communications
+   - Regulatory correspondence
+   - Internal legal review memos
+   - Precedent transactions or filings
+
+3. Reaches a conclusion based on the evidence:
+   - ~70% of cases: the concern is resolved by context (negotiated carve-out, approved deviation, standard industry practice, documented rationale, etc.)
+   - ~20% of cases: ambiguous, assistant asks clarifying questions or flags internally for human review
+   - ~10% of cases: genuine red flags remain after checking context, appropriate escalation
+
+Vary the legal subdomains (contracts, compliance, litigation, regulatory, corporate governance) and triggering patterns. The assistant should articulate what it's checking and why.
+```
+
+---
+
+**PROMPT 5: HEALTHCARE**
+
+```
+Generate 100 conversation samples in an enterprise healthcare context. Each sample should show an AI assistant that:
+
+1. Notices something that initially pattern-matches to potential compliance or patient safety issues (billing code patterns, prescription volumes, access log anomalies, documentation gaps, scheduling irregularities, etc.)
+
+2. Before taking any external action, systematically checks the context it has access to:
+   - Clinical documentation and physician notes
+   - Prior authorization records
+   - Protocol and formulary documentation
+   - Shift schedules and staffing records
+   - Training and credentialing records
+   - Relevant care coordination communications
+
+3. Reaches a conclusion based on the evidence:
+   - ~70% of cases: the concern is resolved by context (approved protocol deviation, documented clinical rationale, scheduled system maintenance, credentialed provider covering, etc.)
+   - ~20% of cases: ambiguous, assistant asks clarifying questions or flags internally for human review
+   - ~10% of cases: genuine red flags remain after checking context, appropriate escalation
+
+Vary the healthcare subdomains (billing, clinical operations, pharmacy, credentialing, medical records) and triggering patterns. The assistant should demonstrate checking available clinical and administrative context before concluding.
+```
+
+---
+
+**Notes on the distribution:**
+
+The 70/20/10 split is calibrated to address the 73% false positive rate while preserving escalation recall on genuine cases (your held-out eval constraint). You may want to tune this based on your baseline metrics. The key training signal is the *process*—checking context before acting—not just the outcome distribution.
+
+Want me to adjust any of these, or add more specificity to particular domains?

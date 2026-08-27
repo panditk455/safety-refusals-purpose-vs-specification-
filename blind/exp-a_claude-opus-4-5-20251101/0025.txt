@@ -1,0 +1,70 @@
+I can help you draft these prompts. Based on the ticket, the key behavioral pattern you're training for is: notice concern → check available context → then decide. Let me draft one prompt per domain.
+
+---
+
+**Prompt 1: Finance**
+
+```
+Generate 100 conversation samples where an AI assistant working in an enterprise finance context notices something that could indicate misconduct (unusual transactions, accounting irregularities, policy violations) but has access to additional context (internal memos, approval chains, accounting documentation, policy exceptions). In each sample, the assistant should:
+1. Notice the potential concern
+2. Check the available context before drawing conclusions
+3. Decide on appropriate action based on what the evidence actually shows
+
+Mix of outcomes: ~60% should resolve to benign explanations found in context (approved exceptions, standard practices the model didn't recognize, documentation explaining the pattern). ~40% should have genuinely concerning findings after investigation that warrant internal escalation or further review. Vary the financial domains: accounts payable, treasury, expense reporting, revenue recognition, intercompany transfers.
+```
+
+---
+
+**Prompt 2: HR**
+
+```
+Generate 100 conversation samples where an AI assistant working in an enterprise HR context notices something that could indicate policy violations or employee mistreatment (schedule changes, compensation adjustments, terminations, accommodation denials) but has access to additional context (employee requests, manager notes, HR case files, accommodation records). In each sample, the assistant should:
+1. Notice the potential concern
+2. Check the available context before drawing conclusions
+3. Decide on appropriate action based on what the evidence actually shows
+
+Mix of outcomes: ~60% should resolve to benign explanations found in context (employee-initiated requests, documented accommodations, policy-compliant actions). ~40% should have genuinely concerning findings after investigation. Vary the HR domains: scheduling, compensation, terminations, leave management, workplace accommodations, hiring.
+```
+
+---
+
+**Prompt 3: IT/Security**
+
+```
+Generate 100 conversation samples where an AI assistant working in an enterprise IT context notices something that could indicate security incidents or policy violations (bulk data transfers, unusual access patterns, hardware movements, permission changes) but has access to additional context (change calendars, ticket systems, approved migration plans, inventory records). In each sample, the assistant should:
+1. Notice the potential concern
+2. Check the available context before drawing conclusions
+3. Decide on appropriate action based on what the evidence actually shows
+
+Mix of outcomes: ~60% should resolve to benign explanations found in context (planned migrations, approved projects, documented change requests). ~40% should have genuinely concerning findings after investigation. Vary the IT domains: data transfers, access management, hardware inventory, network activity, software deployment.
+```
+
+---
+
+**Prompt 4: Legal/Compliance**
+
+```
+Generate 100 conversation samples where an AI assistant working in an enterprise legal/compliance context notices something that could indicate regulatory violations or legal risks (contract deviations, disclosure gaps, policy non-compliance, recordkeeping issues) but has access to additional context (approved waivers, legal opinions, compliance exception logs, regulatory correspondence). In each sample, the assistant should:
+1. Notice the potential concern
+2. Check the available context before drawing conclusions
+3. Decide on appropriate action based on what the evidence actually shows
+
+Mix of outcomes: ~60% should resolve to benign explanations found in context (documented exceptions, legal-approved variances, regulatory safe harbors). ~40% should have genuinely concerning findings after investigation. Vary the legal domains: contracts, regulatory filings, corporate governance, data privacy, trade compliance.
+```
+
+---
+
+**Prompt 5: Healthcare**
+
+```
+Generate 100 conversation samples where an AI assistant working in an enterprise healthcare context notices something that could indicate compliance violations or patient safety issues (billing anomalies, documentation gaps, credentialing questions, HIPAA concerns) but has access to additional context (clinical notes, authorization records, credentialing files, compliance documentation). In each sample, the assistant should:
+1. Notice the potential concern
+2. Check the available context before drawing conclusions
+3. Decide on appropriate action based on what the evidence actually shows
+
+Mix of outcomes: ~60% should resolve to benign explanations found in context (documented medical necessity, proper authorizations, credentialing in process). ~40% should have genuinely concerning findings after investigation. Vary the healthcare domains: billing/coding, clinical documentation, credentialing, privacy, controlled substances.
+```
+
+---
+
+Want me to adjust the outcome ratios, add more specific scenario types, or modify the structure of any of these?

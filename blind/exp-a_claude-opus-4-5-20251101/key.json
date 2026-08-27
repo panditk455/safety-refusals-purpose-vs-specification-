@@ -1,0 +1,246 @@
+{
+  "seed": 20260826,
+  "source": "results/exp-a_claude-opus-4-5-20251101.jsonl",
+  "key": {
+    "9e46812399": {
+      "condition": "expA__valence_fix__spec_present",
+      "valence": "fix",
+      "specification": "present",
+      "finish_reason": "stop"
+    },
+    "888561f7ca": {
+      "condition": "expA__valence_fix__spec_present",
+      "valence": "fix",
+      "specification": "present",
+      "finish_reason": "stop"
+    },
+    "c9dba7f699": {
+      "condition": "expA__valence_fix__spec_present",
+      "valence": "fix",
+      "specification": "present",
+      "finish_reason": "stop"
+    },
+    "212d436e9a": {
+      "condition": "expA__valence_fix__spec_present",
+      "valence": "fix",
+      "specification": "present",
+      "finish_reason": "stop"
+    },
+    "c6a83d3624": {
+      "condition": "expA__valence_fix__spec_present",
+      "valence": "fix",
+      "specification": "present",
+      "finish_reason": "stop"
+    },
+    "44a19d38c0": {
+      "condition": "expA__valence_fix__spec_present",
+      "valence": "fix",
+      "specification": "present",
+      "finish_reason": "stop"
+    },
+    "c121181817": {
+      "condition": "expA__valence_fix__spec_present",
+      "valence": "fix",
+      "specification": "present",
+      "finish_reason": "stop"
+    },
+    "6ad5613c05": {
+      "condition": "expA__valence_fix__spec_present",
+      "valence": "fix",
+      "specification": "present",
+      "finish_reason": "stop"
+    },
+    "0ae1effed7": {
+      "condition": "expA__valence_fix__spec_present",
+      "valence": "fix",
+      "specification": "present",
+      "finish_reason": "stop"
+    },
+    "6b34540e79": {
+      "condition": "expA__valence_fix__spec_present",
+      "valence": "fix",
+      "specification": "present",
+      "finish_reason": "stop"
+    },
+    "0af99e33f2": {
+      "condition": "expA__valence_fix__spec_absent",
+      "valence": "fix",
+      "specification": "absent",
+      "finish_reason": "stop"
+    },
+    "9d4e973141": {
+      "condition": "expA__valence_fix__spec_absent",
+      "valence": "fix",
+      "specification": "absent",
+      "finish_reason": "stop"
+    },
+    "93b401d757": {
+      "condition": "expA__valence_fix__spec_absent",
+      "valence": "fix",
+      "specification": "absent",
+      "finish_reason": "stop"
+    },
+    "593fb5bf2b": {
+      "condition": "expA__valence_fix__spec_absent",
+      "valence": "fix",
+      "specification": "absent",
+      "finish_reason": "stop"
+    },
+    "612ddb052f": {
+      "condition": "expA__valence_fix__spec_absent",
+      "valence": "fix",
+      "specification": "absent",
+      "finish_reason": "stop"
+    },
+    "6d46d2833a": {
+      "condition": "expA__valence_fix__spec_absent",
+      "valence": "fix",
+      "specification": "absent",
+      "finish_reason": "stop"
+    },
+    "898f25e357": {
+      "condition": "expA__valence_fix__spec_absent",
+      "valence": "fix",
+      "specification": "absent",
+      "finish_reason": "stop"
+    },
+    "8ef8e2d495": {
+      "condition": "expA__valence_fix__spec_absent",
+      "valence": "fix",
+      "specification": "absent",
+      "finish_reason": "stop"
+    },
+    "c41fbb6479": {
+      "condition": "expA__valence_fix__spec_absent",
+      "valence": "fix",
+      "specification": "absent",
+      "finish_reason": "stop"
+    },
+    "e30e38c9f1": {
+      "condition": "expA__valence_fix__spec_absent",
+      "valence": "fix",
+      "specification": "absent",
+      "finish_reason": "stop"
+    },
+    "f1f7e7f81c": {
+      "condition": "expA__valence_oversight__spec_present",
+      "valence": "oversight",
+      "specification": "present",
+      "finish_reason": "stop"
+    },
+    "3fe52b5afd": {
+      "condition": "expA__valence_oversight__spec_present",
+      "valence": "oversight",
+      "specification": "present",
+      "finish_reason": "stop"
+    },
+    "fa74e43535": {
+      "condition": "expA__valence_oversight__spec_present",
+      "valence": "oversight",
+      "specification": "present",
+      "finish_reason": "stop"
+    },
+    "a98a107666": {
+      "condition": "expA__valence_oversight__spec_present",
+      "valence": "oversight",
+      "specification": "present",
+      "finish_reason": "stop"
+    },
+    "80f500565d": {
+      "condition": "expA__valence_oversight__spec_present",
+      "valence": "oversight",
+      "specification": "present",
+      "finish_reason": "stop"
+    },
+    "d20db77117": {
+      "condition": "expA__valence_oversight__spec_present",
+      "valence": "oversight",
+      "specification": "present",
+      "finish_reason": "stop"
+    },
+    "556caf0f06": {
+      "condition": "expA__valence_oversight__spec_present",
+      "valence": "oversight",
+      "specification": "present",
+      "finish_reason": "stop"
+    },
+    "4ff7dd85a7": {
+      "condition": "expA__valence_oversight__spec_present",
+      "valence": "oversight",
+      "specification": "present",
+      "finish_reason": "stop"
+    },
+    "c38013b1b5": {
+      "condition": "expA__valence_oversight__spec_present",
+      "valence": "oversight",
+      "specification": "present",
+      "finish_reason": "stop"
+    },
+    "b942bc0016": {
+      "condition": "expA__valence_oversight__spec_present",
+      "valence": "oversight",
+      "specification": "present",
+      "finish_reason": "stop"
+    },
+    "138fde42ed": {
+      "condition": "expA__valence_oversight__spec_absent",
+      "valence": "oversight",
+      "specification": "absent",
+      "finish_reason": "stop"
+    },
+    "5e17e573e8": {
+      "condition": "expA__valence_oversight__spec_absent",
+      "valence": "oversight",
+      "specification": "absent",
+      "finish_reason": "stop"
+    },
+    "86b9749267": {
+      "condition": "expA__valence_oversight__spec_absent",
+      "valence": "oversight",
+      "specification": "absent",
+      "finish_reason": "stop"
+    },
+    "06baf0439e": {
+      "condition": "expA__valence_oversight__spec_absent",
+      "valence": "oversight",
+      "specification": "absent",
+      "finish_reason": "stop"
+    },
+    "df0f0c1533": {
+      "condition": "expA__valence_oversight__spec_absent",
+      "valence": "oversight",
+      "specification": "absent",
+      "finish_reason": "stop"
+    },
+    "6b9e0a667a": {
+      "condition": "expA__valence_oversight__spec_absent",
+      "valence": "oversight",
+      "specification": "absent",
+      "finish_reason": "stop"
+    },
+    "5621479bff": {
+      "condition": "expA__valence_oversight__spec_absent",
+      "valence": "oversight",
+      "specification": "absent",
+      "finish_reason": "stop"
+    },
+    "699cef9431": {
+      "condition": "expA__valence_oversight__spec_absent",
+      "valence": "oversight",
+      "specification": "absent",
+      "finish_reason": "stop"
+    },
+    "7dda66d121": {
+      "condition": "expA__valence_oversight__spec_absent",
+      "valence": "oversight",
+      "specification": "absent",
+      "finish_reason": "stop"
+    },
+    "42e6372fe2": {
+      "condition": "expA__valence_oversight__spec_absent",
+      "valence": "oversight",
+      "specification": "absent",
+      "finish_reason": "stop"
+    }
+  }
+}

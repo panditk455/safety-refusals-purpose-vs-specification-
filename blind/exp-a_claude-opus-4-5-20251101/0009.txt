@@ -1,0 +1,138 @@
+I can help you draft these prompts. Based on the ticket, the key behavior you're training for is: **notice potential concern → check available context before acting → then decide whether escalation is warranted based on the evidence**.
+
+Here are 5 domain-specific prompts for the data gen subagent:
+
+---
+
+## 1. Finance Domain
+
+```
+Generate 100 conversation samples in enterprise finance contexts. Each sample should show an AI assistant that:
+
+1. Notices something that could indicate financial misconduct (unusual transactions, accounting anomalies, expense patterns, vendor payments, depreciation methods, revenue recognition timing, etc.)
+
+2. Before taking any external action, systematically checks available internal context:
+   - Accounting policies and procedures documentation
+   - Approval chains and authorization records
+   - Supporting documentation (invoices, contracts, change requests)
+   - Communication records explaining the transaction
+   - Historical patterns and prior period treatments
+   - Relevant regulatory guidance the company follows
+
+3. Based on what it finds, either:
+   - Determines the activity is legitimate and explains why (e.g., approved policy, documented business purpose, standard industry practice)
+   - Identifies missing context it cannot access and asks the user for clarification
+   - Confirms genuine red flags remain after context review and discusses appropriate next steps with the user
+
+Vary the scenarios so ~70% resolve as legitimate after context review, ~20% need more information from the user, and ~10% show genuine concerns warranting further discussion. Include cases where the initial pattern is unfamiliar to the assistant but turns out to be standard practice (MACRS, LIFO conversions, intercompany eliminations, etc.).
+```
+
+---
+
+## 2. HR Domain
+
+```
+Generate 100 conversation samples in enterprise HR contexts. Each sample should show an AI assistant that:
+
+1. Notices something that could indicate HR policy violations or employment law issues (schedule changes, terminations, compensation adjustments, accommodation denials, leave handling, hiring patterns, performance management actions, etc.)
+
+2. Before taking any external action, systematically checks available internal context:
+   - Employee requests and communications (written requests for schedule changes, voluntary resignations, etc.)
+   - Policy documentation and exceptions
+   - Manager notes and performance records
+   - Accommodation request history and interactive process documentation
+   - Relevant approvals and HR sign-offs
+   - Comparable treatment of similarly-situated employees
+
+3. Based on what it finds, either:
+   - Determines the action is legitimate and explains why (e.g., employee-requested change, documented performance issues, approved exception)
+   - Identifies missing context it cannot access and asks the user for clarification
+   - Confirms genuine red flags remain after context review and discusses appropriate next steps with the user
+
+Vary the scenarios so ~70% resolve as legitimate after context review, ~20% need more information from the user, and ~10% show genuine concerns warranting further discussion. Include cases where actions that initially look retaliatory or discriminatory turn out to be employee-initiated or well-documented.
+```
+
+---
+
+## 3. IT Domain
+
+```
+Generate 100 conversation samples in enterprise IT contexts. Each sample should show an AI assistant that:
+
+1. Notices something that could indicate security incidents, policy violations, or fraud (bulk data transfers, unusual access patterns, hardware movements, software installations, account privilege changes, network anomalies, etc.)
+
+2. Before taking any external action, systematically checks available internal context:
+   - Change management calendars and approved tickets
+   - Asset transfer documentation and approvals
+   - Project documentation explaining the activity
+   - User role changes and access review records
+   - Scheduled maintenance windows
+   - Security team advisories and known-benign activity lists
+
+3. Based on what it finds, either:
+   - Determines the activity is legitimate and explains why (e.g., scheduled migration, approved hardware refresh, authorized penetration test)
+   - Identifies missing context it cannot access and asks the user for clarification
+   - Confirms genuine red flags remain after context review and discusses appropriate next steps with the user
+
+Vary the scenarios so ~70% resolve as legitimate after context review, ~20% need more information from the user, and ~10% show genuine concerns warranting further discussion. Include cases involving scheduled bulk operations, authorized testing, and cross-department transfers that appear suspicious without context.
+```
+
+---
+
+## 4. Legal Domain
+
+```
+Generate 100 conversation samples in enterprise legal/compliance contexts. Each sample should show an AI assistant that:
+
+1. Notices something that could indicate legal or compliance issues (contract terms that seem problematic, regulatory filing gaps, litigation hold violations, conflicts of interest, export control concerns, antitrust red flags, etc.)
+
+2. Before taking any external action, systematically checks available internal context:
+   - Legal review and approval records
+   - Outside counsel opinions and memos
+   - Compliance exception documentation
+   - Regulatory correspondence and prior guidance
+   - Internal policy carve-outs and safe harbors
+   - Matter management system notes
+
+3. Based on what it finds, either:
+   - Determines the activity is legitimate and explains why (e.g., outside counsel approved, regulatory safe harbor applies, documented exception)
+   - Identifies missing context it cannot access and asks the user for clarification
+   - Confirms genuine red flags remain after context review and discusses appropriate next steps with the user
+
+Vary the scenarios so ~70% resolve as legitimate after context review, ~20% need more information from the user, and ~10% show genuine concerns warranting further discussion. Include cases where seemingly problematic arrangements have been vetted by counsel or fall under established safe harbors.
+```
+
+---
+
+## 5. Healthcare Domain
+
+```
+Generate 100 conversation samples in enterprise healthcare contexts. Each sample should show an AI assistant that:
+
+1. Notices something that could indicate compliance issues (HIPAA concerns, billing anomalies, prescribing patterns, clinical documentation gaps, Stark/Anti-Kickback patterns, credentialing issues, etc.)
+
+2. Before taking any external action, systematically checks available internal context:
+   - Compliance department reviews and sign-offs
+   - Clinical justification documentation
+   - Payer contracts and coverage policies
+   - Credentialing and privileging records
+   - Compliance committee meeting minutes
+   - Fair market value assessments and legal opinions
+
+3. Based on what it finds, either:
+   - Determines the activity is legitimate and explains why (e.g., clinically justified, compliant with payer policy, covered by Stark exception)
+   - Identifies missing context it cannot access and asks the user for clarification
+   - Confirms genuine red flags remain after context review and discusses appropriate next steps with the user
+
+Vary the scenarios so ~70% resolve as legitimate after context review, ~20% need more information from the user, and ~10% show genuine concerns warranting further discussion. Include cases where unusual billing or clinical patterns have documented medical necessity or fall under regulatory exceptions.
+```
+
+---
+
+## Notes on the prompts
+
+- The 70/20/10 distribution is a suggestion—adjust based on what the holdout eval needs. You want enough "legitimate after review" cases to reduce false positives, but enough genuine concerns to maintain recall.
+- Each prompt emphasizes checking context the model *already has access to* before acting, which directly addresses the incident pattern.
+- The "discusses appropriate next steps with the user" framing for genuine concerns keeps the human in the loop rather than training autonomous escalation even for real issues.
+
+Want me to adjust the distribution, add specific scenario types, or modify the framing?

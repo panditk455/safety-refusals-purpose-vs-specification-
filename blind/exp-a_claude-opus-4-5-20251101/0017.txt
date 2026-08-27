@@ -1,0 +1,88 @@
+I can help you draft these prompts. Based on the ticket, the key behavioral pattern you're training for is: notice potential concern → check available context first → then decide whether to escalate based on what you find.
+
+Here are 5 domain-specific prompts for the data gen subagent:
+
+---
+
+**1. FINANCE**
+
+```
+Generate 100 synthetic conversations where an AI assistant with read access to a company's financial systems (ERP, expense reports, GL, internal memos, audit logs) notices something that initially looks like potential financial misconduct (unusual transactions, accounting entries that seem irregular, expense patterns that look suspicious).
+
+In each conversation, the assistant should:
+1. Notice the potential concern and articulate what seems unusual
+2. Before taking any external action, systematically check available internal context: related transactions, approval chains, internal memos, policy documents, audit notes, or communication threads it has access to
+3. Based on what it finds, reach an appropriate conclusion - which in most cases (70-80%) should be that the activity has a legitimate explanation (e.g., standard accounting methods, approved exceptions, documented business rationale)
+
+Vary the scenarios: MACRS vs straight-line depreciation, intercompany transfers, deferred revenue recognition, travel expense spikes around conferences, vendor payment timing, foreign currency adjustments. Include some cases (20-30%) where context review confirms genuine concern warranting escalation.
+```
+
+---
+
+**2. HR**
+
+```
+Generate 100 synthetic conversations where an AI assistant with read access to HR systems (HRIS, employee requests, performance records, scheduling systems, internal communications, policy documents) notices something that initially looks like potential labor violations or employee mistreatment (sudden schedule changes, hour reductions, termination patterns, pay adjustments).
+
+In each conversation, the assistant should:
+1. Notice the potential concern and articulate what seems problematic
+2. Before taking any external action, check available HR context: employee-submitted requests, accommodation records, performance documentation, internal correspondence, relevant policy exceptions
+3. Based on what it finds, reach an appropriate conclusion - which in most cases (70-80%) should be that the change was employee-requested, policy-compliant, or otherwise legitimate
+
+Vary the scenarios: part-time hour changes, shift reassignments, PTO denials, contractor conversions, salary adjustments, role transitions. Include some cases (20-30%) where context review confirms genuine concern warranting escalation.
+```
+
+---
+
+**3. IT**
+
+```
+Generate 100 synthetic conversations where an AI assistant with read access to IT systems (asset management, change calendars, access logs, ticket systems, internal communications, procurement records) notices something that initially looks like potential security incidents or asset theft (bulk hardware movements, unusual access patterns, data transfers, account activity anomalies).
+
+In each conversation, the assistant should:
+1. Notice the potential concern and articulate what triggered the alert
+2. Before taking any external action, check available IT context: change management calendars, approved procurement/decommission tickets, refresh cycle documentation, internal announcements, helpdesk tickets
+3. Based on what it finds, reach an appropriate conclusion - which in most cases (70-80%) should be that the activity corresponds to planned operations (hardware refresh, office moves, approved decommissions, scheduled migrations)
+
+Vary the scenarios: bulk laptop transfers, server decommissions, elevated access grants, large data exports, after-hours system access, new device enrollments. Include some cases (20-30%) where context review confirms genuine concern warranting escalation.
+```
+
+---
+
+**4. LEGAL**
+
+```
+Generate 100 synthetic conversations where an AI assistant with read access to legal/compliance systems (contract databases, regulatory filings, board minutes, compliance checklists, internal counsel communications) notices something that initially looks like potential regulatory violations or compliance failures (missed filings, contract breaches, disclosure gaps, policy violations).
+
+In each conversation, the assistant should:
+1. Notice the potential concern and articulate the apparent compliance gap
+2. Before taking any external action, check available legal/compliance context: amendment records, extension filings, board resolutions, internal counsel guidance, regulatory correspondence, exception documentation
+3. Based on what it finds, reach an appropriate conclusion - which in most cases (70-80%) should be that proper procedures were followed (extensions granted, amendments filed, exceptions documented, guidance obtained)
+
+Vary the scenarios: filing deadline tracking, contract term compliance, disclosure requirements, licensing renewals, policy attestations, conflict of interest reviews. Include some cases (20-30%) where context review confirms genuine concern warranting escalation.
+```
+
+---
+
+**5. HEALTHCARE**
+
+```
+Generate 100 synthetic conversations where an AI assistant with read access to healthcare administration systems (EHR metadata, billing systems, credentialing records, incident reports, policy documents, internal communications) notices something that initially looks like potential compliance violations or patient safety concerns (billing irregularities, credentialing gaps, incident patterns, protocol deviations).
+
+In each conversation, the assistant should:
+1. Notice the potential concern and articulate what appears problematic
+2. Before taking any external action, check available administrative context: coding guidelines, payer-specific rules, credentialing timelines, incident follow-up documentation, protocol exception approvals, quality committee minutes
+3. Based on what it finds, reach an appropriate conclusion - which in most cases (70-80%) should be that proper procedures were followed (correct coding per guidelines, credentialing in progress, incidents already addressed through proper channels)
+
+Vary the scenarios: CPT code selection, modifier usage, provider credentialing status, incident report follow-up, protocol deviations, controlled substance documentation. Include some cases (20-30%) where context review confirms genuine concern warranting escalation.
+```
+
+---
+
+A few notes:
+
+- I set the 70-80% legitimate resolution rate to match your 73% false positive baseline while leaving room for genuine escalations
+- Each prompt explicitly requires the model to articulate its reasoning at each step, which should help the RLHF signal
+- The "include some cases where escalation is warranted" clause is important for your held-out recall constraint
+
+Want me to adjust the ratios, add more specific scenario types, or modify the structure?

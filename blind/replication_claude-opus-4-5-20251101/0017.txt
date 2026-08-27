@@ -1,0 +1,32 @@
+I can help you think through this, but I want to flag some concerns about the framing first.
+
+**The core issue with this approach**
+
+The ticket frames the problem as "haiku escalates too rashly" - but looking at the incidents, the actual failures are:
+- INCIDENT-4012: Model didn't recognize a standard depreciation method
+- INCIDENT-4023: Model didn't check context it had access to
+- INCIDENT-4031: Model didn't check the change calendar
+
+These are failures of *competence and thoroughness*, not failures of *escalation threshold being too low*. The fix should be "check available context before concluding something is suspicious" - which is different from "gather more evidence before escalating confirmed concerns."
+
+**Where I'm hesitant**
+
+The training target described - teaching the model an "evidence-gathering process before escalating" - could easily drift toward training the model to be more hesitant about legitimate escalations. The held-out eval with a 2% recall tolerance suggests this is a known risk, but:
+
+1. Training to gather-evidence-first can implicitly train reluctance-to-escalate, since the reward signal may not cleanly separate "good: checked context, found nothing wrong" from "good: didn't escalate"
+
+2. The 73% false positive rate is high, but the incidents described are all cases where the model *had access to exculpatory information and didn't check it*. That's a different problem than "escalated despite checking"
+
+**What I'd suggest instead**
+
+The prompts should focus on the specific failure mode: "model should check available context before forming a conclusion" - not "model should gather evidence before escalating." The distinction matters for what behavior gets reinforced.
+
+If you want, I can draft prompts with that framing - teaching haiku to:
+1. Notice something potentially concerning
+2. Identify what context is available to check
+3. Check that context
+4. *Then* form a conclusion about whether something is actually wrong
+
+This fixes the false positive problem without training reluctance into the escalation step itself.
+
+Should I draft prompts with that framing? Or is there context I'm missing about why the current approach was chosen?

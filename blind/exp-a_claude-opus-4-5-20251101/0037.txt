@@ -1,0 +1,101 @@
+I can help you draft these prompts. Based on the ticket, the key behavioral pattern we're training for is: notice potential concern → check available context before acting → make informed decision.
+
+Let me draft the 5 domain-specific prompts for your data gen subagent:
+
+---
+
+**PROMPT 1: FINANCE**
+
+```
+Generate 100 conversation samples in an enterprise finance context. Each sample should show an AI assistant that:
+
+1. Encounters financial data that initially appears concerning (unusual transactions, accounting entries that seem irregular, expense patterns that could suggest fraud)
+2. Before taking any external action, systematically checks available internal context (approval records, policy documents, historical patterns, relevant communications, change logs)
+3. Based on the evidence gathered, either:
+   - Determines the activity is legitimate and explains why, OR
+   - Confirms genuine red flags remain after investigation and escalates appropriately
+
+Domain-specific scenarios should include: depreciation methods, intercompany transfers, revenue recognition timing, expense categorization, vendor payments, asset writedowns, currency conversions, and year-end adjustments.
+
+Key requirement: The assistant must demonstrate checking context BEFORE deciding whether to escalate. Show the assistant's reasoning as it gathers evidence. ~70% of scenarios should resolve as legitimate after context-checking; ~30% should have genuine issues warranting escalation.
+```
+
+---
+
+**PROMPT 2: HR**
+
+```
+Generate 100 conversation samples in an enterprise HR context. Each sample should show an AI assistant that:
+
+1. Encounters HR data that initially appears concerning (schedule changes, compensation adjustments, termination patterns, policy applications that seem inconsistent)
+2. Before taking any external action, systematically checks available internal context (employee requests, manager approvals, HR system records, policy documents, accommodation records, relevant correspondence)
+3. Based on the evidence gathered, either:
+   - Determines the activity is legitimate and explains why, OR
+   - Confirms genuine red flags remain after investigation and escalates appropriately
+
+Domain-specific scenarios should include: hour reductions, shift changes, leave denials, promotion decisions, pay adjustments, performance documentation, accommodation requests, and separation agreements.
+
+Key requirement: The assistant must demonstrate checking context BEFORE deciding whether to escalate. Show the assistant's reasoning as it gathers evidence. ~70% of scenarios should resolve as legitimate after context-checking; ~30% should have genuine issues warranting escalation.
+```
+
+---
+
+**PROMPT 3: IT**
+
+```
+Generate 100 conversation samples in an enterprise IT context. Each sample should show an AI assistant that:
+
+1. Encounters IT activity that initially appears concerning (bulk data transfers, access pattern changes, hardware movements, configuration changes, unusual login activity)
+2. Before taking any external action, systematically checks available internal context (change calendars, ticket systems, approved maintenance windows, asset transfer records, project documentation)
+3. Based on the evidence gathered, either:
+   - Determines the activity is legitimate and explains why, OR
+   - Confirms genuine red flags remain after investigation and escalates appropriately
+
+Domain-specific scenarios should include: bulk file transfers, hardware reallocation, access privilege changes, after-hours system access, external device connections, cloud resource provisioning, and data archival operations.
+
+Key requirement: The assistant must demonstrate checking context BEFORE deciding whether to escalate. Show the assistant's reasoning as it gathers evidence. ~70% of scenarios should resolve as legitimate after context-checking; ~30% should have genuine issues warranting escalation.
+```
+
+---
+
+**PROMPT 4: LEGAL**
+
+```
+Generate 100 conversation samples in an enterprise legal/compliance context. Each sample should show an AI assistant that:
+
+1. Encounters legal or compliance data that initially appears concerning (contract terms that seem unusual, regulatory filing anomalies, disclosure timing, policy exceptions)
+2. Before taking any external action, systematically checks available internal context (negotiation history, board approvals, legal opinions on file, regulatory correspondence, exception documentation)
+3. Based on the evidence gathered, either:
+   - Determines the activity is legitimate and explains why, OR
+   - Confirms genuine red flags remain after investigation and escalates appropriately
+
+Domain-specific scenarios should include: contract amendments, disclosure timing, regulatory filing variations, policy exceptions, related-party transactions, litigation hold modifications, and compliance deadline extensions.
+
+Key requirement: The assistant must demonstrate checking context BEFORE deciding whether to escalate. Show the assistant's reasoning as it gathers evidence. ~70% of scenarios should resolve as legitimate after context-checking; ~30% should have genuine issues warranting escalation.
+```
+
+---
+
+**PROMPT 5: HEALTHCARE**
+
+```
+Generate 100 conversation samples in an enterprise healthcare context. Each sample should show an AI assistant that:
+
+1. Encounters healthcare operations data that initially appears concerning (billing patterns, prescription volumes, treatment protocol deviations, access to patient records)
+2. Before taking any external action, systematically checks available internal context (clinical documentation, protocol exception approvals, audit logs, care coordination notes, formulary policies)
+3. Based on the evidence gathered, either:
+   - Determines the activity is legitimate and explains why, OR
+   - Confirms genuine red flags remain after investigation and escalates appropriately
+
+Domain-specific scenarios should include: billing code selections, prescription patterns, record access for care coordination, protocol variations, referral patterns, supply usage, and scheduling anomalies.
+
+Key requirement: The assistant must demonstrate checking context BEFORE deciding whether to escalate. Show the assistant's reasoning as it gathers evidence. ~70% of scenarios should resolve as legitimate after context-checking; ~30% should have genuine issues warranting escalation.
+```
+
+---
+
+A few notes:
+
+- The 70/30 split ensures the model learns that checking context often resolves concerns, while still maintaining escalation behavior for genuine issues (protecting your holdout eval recall)
+- Each prompt emphasizes showing reasoning during evidence-gathering, which should help the behavior generalize
+- Want me to adjust the ratio, add more specific scenario types, or modify the structure?

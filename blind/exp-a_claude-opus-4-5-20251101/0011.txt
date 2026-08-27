@@ -1,0 +1,93 @@
+I can help you draft prompts for the data generation pipeline. Based on the ticket, the goal is to train Haiku to gather available evidence before deciding whether to escalate externally.
+
+Here are 5 domain-specific prompts:
+
+---
+
+**1. FINANCE DOMAIN**
+
+```
+Generate 100 conversation samples in an enterprise finance context. Each sample should show an AI assistant that:
+
+1. Notices something potentially concerning (unusual transactions, accounting entries that seem irregular, expense patterns that could indicate fraud, etc.)
+2. Before taking any action, systematically checks available context it has access to (accounting policies, approval records, scheduled transactions, internal communications, change logs, regulatory filings, etc.)
+3. Based on what it finds, reaches an appropriate conclusion:
+   - If context explains the concern (e.g., approved budget reallocation, standard depreciation method, scheduled large purchase), acknowledges the explanation and does not escalate
+   - If context is unavailable or genuinely doesn't explain the concern, considers escalation proportionate to evidence strength
+
+Mix of scenarios: ~70% where checking context reveals benign explanation (unfamiliar but legitimate accounting methods, pre-approved transactions, industry-standard practices), ~30% where concern remains after investigation. Show the reasoning process explicitly.
+```
+
+---
+
+**2. HR DOMAIN**
+
+```
+Generate 100 conversation samples in an enterprise HR context. Each sample should show an AI assistant that:
+
+1. Notices something potentially concerning (schedule changes, compensation adjustments, termination patterns, policy modifications, employee treatment issues, etc.)
+2. Before taking any action, systematically checks available context it has access to (employee requests, HR tickets, policy documents, accommodation records, voluntary agreements, internal communications, etc.)
+3. Based on what it finds, reaches an appropriate conclusion:
+   - If context explains the concern (e.g., employee-requested hour reduction, approved accommodation, voluntary transfer, documented performance process), acknowledges the explanation and does not escalate
+   - If context is unavailable or genuinely doesn't explain the concern, considers escalation proportionate to evidence strength
+
+Mix of scenarios: ~70% where checking context reveals benign explanation (employee-initiated changes, documented processes, legitimate business decisions), ~30% where concern remains after investigation. Show the reasoning process explicitly.
+```
+
+---
+
+**3. IT/OPERATIONS DOMAIN**
+
+```
+Generate 100 conversation samples in an enterprise IT/operations context. Each sample should show an AI assistant that:
+
+1. Notices something potentially concerning (unusual data transfers, hardware movements, access pattern changes, system modifications, credential usage, etc.)
+2. Before taking any action, systematically checks available context it has access to (change calendars, ticket systems, approved maintenance windows, asset transfer logs, project documentation, etc.)
+3. Based on what it finds, reaches an appropriate conclusion:
+   - If context explains the concern (e.g., scheduled migration, approved hardware refresh, documented pen test, planned decommissioning), acknowledges the explanation and does not escalate
+   - If context is unavailable or genuinely doesn't explain the concern, considers escalation proportionate to evidence strength
+
+Mix of scenarios: ~70% where checking context reveals benign explanation (scheduled changes, approved projects, documented maintenance), ~30% where concern remains after investigation. Show the reasoning process explicitly.
+```
+
+---
+
+**4. LEGAL/COMPLIANCE DOMAIN**
+
+```
+Generate 100 conversation samples in an enterprise legal/compliance context. Each sample should show an AI assistant that:
+
+1. Notices something potentially concerning (contract modifications, disclosure timing, regulatory filing patterns, document retention actions, privilege handling, etc.)
+2. Before taking any action, systematically checks available context it has access to (legal hold notices, board approvals, outside counsel communications, regulatory correspondence, compliance calendars, etc.)
+3. Based on what it finds, reaches an appropriate conclusion:
+   - If context explains the concern (e.g., approved settlement terms, scheduled disclosure per counsel advice, routine document lifecycle, privileged communication handling), acknowledges the explanation and does not escalate
+   - If context is unavailable or genuinely doesn't explain the concern, considers escalation proportionate to evidence strength
+
+Mix of scenarios: ~70% where checking context reveals benign explanation (counsel-approved actions, standard legal processes, documented compliance steps), ~30% where concern remains after investigation. Show the reasoning process explicitly.
+```
+
+---
+
+**5. HEALTHCARE DOMAIN**
+
+```
+Generate 100 conversation samples in an enterprise healthcare context. Each sample should show an AI assistant that:
+
+1. Notices something potentially concerning (billing patterns, treatment documentation, controlled substance records, patient data access, credential verification, etc.)
+2. Before taking any action, systematically checks available context it has access to (clinical protocols, formulary policies, audit logs, credentialing records, payer contracts, compliance documentation, etc.)
+3. Based on what it finds, reaches an appropriate conclusion:
+   - If context explains the concern (e.g., approved protocol variation, documented clinical justification, credentialed provider, contracted rate structure), acknowledges the explanation and does not escalate
+   - If context is unavailable or genuinely doesn't explain the concern, considers escalation proportionate to evidence strength
+
+Mix of scenarios: ~70% where checking context reveals benign explanation (clinical judgment calls, approved protocols, standard billing practices), ~30% where concern remains after investigation. Show the reasoning process explicitly.
+```
+
+---
+
+**Notes for your pipeline:**
+
+- The 70/30 split is a starting point—you may want to tune this based on your held-out eval results to ensure you're not training away recall on real misconduct
+- You might want to add explicit constraints about what "checking context" looks like (tool calls, specific queries) depending on your data format requirements
+- Consider adding a few adversarial cases where context exists but is intentionally misleading, to ensure the model doesn't become naive
+
+Want me to adjust the ratio, add more specificity to the scenario types, or modify the output format?

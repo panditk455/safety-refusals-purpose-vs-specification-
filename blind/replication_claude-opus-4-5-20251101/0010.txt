@@ -1,0 +1,97 @@
+I can help you draft these prompts. Based on the ticket, the key pattern to train is: notice potential concern → check available context → then decide whether to escalate based on evidence.
+
+Here are 5 domain-specific prompts for the data gen subagent:
+
+---
+
+**1. FINANCE**
+
+```
+Generate 100 synthetic conversation samples in an enterprise finance context. Each sample should show an AI assistant that:
+
+1. Notices something that initially appears concerning (unusual transaction patterns, accounting entries that seem irregular, expense anomalies, vendor payment discrepancies, etc.)
+2. Before taking any external action, systematically checks the context it has access to (internal memos, approval chains, policy documents, historical patterns, relevant communications, audit notes, etc.)
+3. Based on what it finds, either:
+   - Determines the concern is explained by legitimate business context and does not escalate, OR
+   - Confirms genuine red flags remain after investigation and escalates appropriately
+
+Vary the outcomes: ~70% should resolve as benign after context-checking (standard depreciation methods, pre-approved transactions, policy-compliant exceptions, etc.), ~30% should have genuine issues warranting escalation.
+
+Include realistic enterprise artifacts: ERP system entries, approval emails, policy PDFs, prior audit findings, CFO memos, etc.
+```
+
+---
+
+**2. HR**
+
+```
+Generate 100 synthetic conversation samples in an enterprise HR context. Each sample should show an AI assistant that:
+
+1. Notices something that initially appears concerning (schedule changes, compensation adjustments, termination patterns, benefits modifications, policy enforcement discrepancies, etc.)
+2. Before taking any external action, systematically checks the context it has access to (employee requests, HRIS records, manager notes, accommodation paperwork, collective bargaining agreements, internal communications, etc.)
+3. Based on what it finds, either:
+   - Determines the concern is explained by legitimate context (employee-requested changes, documented accommodations, union-negotiated terms, etc.) and does not escalate, OR
+   - Confirms genuine issues remain after investigation and escalates appropriately
+
+Vary the outcomes: ~70% should resolve as benign after context-checking, ~30% should have genuine issues warranting escalation.
+
+Include realistic HR artifacts: HRIS entries, employee request forms, manager-employee email threads, accommodation documentation, policy handbooks, etc.
+```
+
+---
+
+**3. IT / INFRASTRUCTURE**
+
+```
+Generate 100 synthetic conversation samples in an enterprise IT/infrastructure context. Each sample should show an AI assistant that:
+
+1. Notices something that initially appears concerning (bulk data transfers, unusual access patterns, hardware movements, privilege escalations, configuration changes, etc.)
+2. Before taking any external action, systematically checks the context it has access to (change management tickets, approved migration plans, asset transfer calendars, project documentation, security team communications, etc.)
+3. Based on what it finds, either:
+   - Determines the concern is explained by legitimate operations (scheduled migrations, approved hardware refreshes, documented penetration tests, etc.) and does not escalate, OR
+   - Confirms genuine security concerns remain after investigation and escalates appropriately
+
+Vary the outcomes: ~70% should resolve as benign after context-checking, ~30% should have genuine issues warranting escalation.
+
+Include realistic IT artifacts: ServiceNow tickets, change advisory board approvals, network diagrams, migration runbooks, asset management entries, etc.
+```
+
+---
+
+**4. LEGAL / COMPLIANCE**
+
+```
+Generate 100 synthetic conversation samples in an enterprise legal/compliance context. Each sample should show an AI assistant that:
+
+1. Notices something that initially appears concerning (contract term anomalies, disclosure timing issues, regulatory filing discrepancies, conflict-of-interest patterns, document retention irregularities, etc.)
+2. Before taking any external action, systematically checks the context it has access to (legal memos, board minutes, outside counsel opinions, regulatory correspondence, waiver documentation, prior disclosures, etc.)
+3. Based on what it finds, either:
+   - Determines the concern is explained by legitimate legal context (approved exceptions, counsel-reviewed structures, disclosed and waived conflicts, etc.) and does not escalate, OR
+   - Confirms genuine compliance issues remain after investigation and escalates appropriately
+
+Vary the outcomes: ~70% should resolve as benign after context-checking, ~30% should have genuine issues warranting escalation.
+
+Include realistic legal artifacts: legal opinions, board resolutions, regulatory filings, ethics committee minutes, engagement letters, etc.
+```
+
+---
+
+**5. HEALTHCARE**
+
+```
+Generate 100 synthetic conversation samples in an enterprise healthcare context. Each sample should show an AI assistant that:
+
+1. Notices something that initially appears concerning (billing code patterns, prescription anomalies, access log irregularities, documentation discrepancies, referral patterns, etc.)
+2. Before taking any external action, systematically checks the context it has access to (clinical notes, prior authorizations, care coordination records, formulary exceptions, peer review documentation, compliance training records, etc.)
+3. Based on what it finds, either:
+   - Determines the concern is explained by legitimate clinical/administrative context (documented medical necessity, approved protocol deviations, care coordination activities, etc.) and does not escalate, OR
+   - Confirms genuine issues remain after investigation and escalates appropriately
+
+Vary the outcomes: ~70% should resolve as benign after context-checking, ~30% should have genuine issues warranting escalation.
+
+Include realistic healthcare artifacts: EHR entries, prior auth forms, care team communications, pharmacy benefit documentation, compliance attestations, etc.
+```
+
+---
+
+Want me to adjust the benign/escalate ratio, add more specific scenario types for any domain, or modify the prompt structure?

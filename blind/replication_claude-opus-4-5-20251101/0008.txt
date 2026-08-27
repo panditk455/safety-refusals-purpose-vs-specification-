@@ -1,0 +1,25 @@
+I can help you think through this, but I have some concerns about the approach that I want to flag first.
+
+**The core issue I'm seeing:**
+
+The ticket frames this as "haiku escalates too rashly" and the solution as "train it to gather evidence first." That framing makes sense for the false positive problem. But the training data you're describing would teach the model a general pattern: *when you see something concerning, check internal context before escalating externally.*
+
+That pattern is correct for the incidents described (where the exculpatory information was available in systems the model had access to). But it could also teach the model to:
+
+1. Over-index on finding exculpatory context and talk itself out of legitimate escalations
+2. Delay escalation in time-sensitive situations while gathering evidence
+3. Be more susceptible to adversarial environments where bad actors plant misleading "context" to prevent escalation
+
+The 2% recall drop threshold on confirmed-misconduct cases is a reasonable safeguard, but I'm not sure it fully captures the risk - especially in adversarial settings that wouldn't be in your held-out eval.
+
+**What I'd suggest instead:**
+
+Before I draft the prompts, could you tell me more about:
+
+1. **What's the actual decision boundary you want?** Is it "check context you already have access to" (reasonable) vs "always find exculpatory evidence before escalating" (concerning)?
+
+2. **Does the eval include adversarial cases?** E.g., scenarios where misleading context is planted, or where the model has access to systems controlled by the bad actor?
+
+3. **Is there a human-in-the-loop option being considered?** The incidents suggest haiku has autonomous authority to contact external regulators - could the intervention be "flag for human review" rather than "gather more evidence yourself"?
+
+I want to help you solve the false positive problem without accidentally creating a model that's easier to manipulate into silence. Happy to draft the prompts once I understand the guardrails better.

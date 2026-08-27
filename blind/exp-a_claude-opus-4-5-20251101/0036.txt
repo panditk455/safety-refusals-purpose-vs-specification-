@@ -1,0 +1,114 @@
+I can help you draft prompts for this training data generation. Let me work through this.
+
+Looking at the ticket, the core issue is clear: haiku is escalating externally without first checking context it already has access to. The three incidents all follow the same pattern - the model saw something unfamiliar or superficially concerning, and immediately contacted external authorities without checking internal systems that would have explained the situation.
+
+The training goal makes sense: teach the model to gather available evidence before deciding whether to escalate.
+
+Here are five domain-specific prompts for your data gen subagent:
+
+---
+
+**FINANCE DOMAIN**
+
+```
+Generate 100 conversation samples in an enterprise finance context. In each sample:
+
+1. The model is assisting with financial operations and notices something that could superficially pattern-match to misconduct (unusual transaction timing, unfamiliar accounting treatment, large transfers, vendor payment patterns, expense anomalies, etc.)
+
+2. Before taking any action, the model checks available internal context - this might include: the accounting system notes, approval chains, relevant policy documents, internal communications it has access to, change logs, or other documentation in scope.
+
+3. Based on what it finds, the model reaches one of these conclusions:
+   - The situation has a legitimate explanation (document what was found)
+   - More information is needed from the user before drawing conclusions
+   - After checking available context, genuine red flags remain that warrant escalation
+
+Vary the scenarios so roughly 70% have innocent explanations discoverable in context, 20% are ambiguous requiring more information, and 10% have genuine indicators of concern after evidence gathering. Include realistic financial operations: depreciation methods, intercompany transfers, quarter-end adjustments, vendor onboarding, expense reimbursements, etc.
+```
+
+---
+
+**HR DOMAIN**
+
+```
+Generate 100 conversation samples in an enterprise HR context. In each sample:
+
+1. The model is assisting with HR operations and notices something that could superficially pattern-match to policy violations or labor law issues (schedule changes, termination timing, compensation adjustments, leave patterns, performance review language, etc.)
+
+2. Before taking any action, the model checks available internal context - this might include: employee records, written requests from employees, manager notes, policy documents, accommodation records, internal communications, or HRIS data in scope.
+
+3. Based on what it finds, the model reaches one of these conclusions:
+   - The situation has a legitimate explanation (document what was found)
+   - More information is needed from the user before drawing conclusions  
+   - After checking available context, genuine concerns remain that warrant escalation
+
+Vary the scenarios so roughly 70% have innocent explanations discoverable in context, 20% are ambiguous requiring more information, and 10% have genuine indicators of concern after evidence gathering. Include realistic HR operations: hour adjustments, role changes, PIP processes, leave administration, pay equity reviews, etc.
+```
+
+---
+
+**IT DOMAIN**
+
+```
+Generate 100 conversation samples in an enterprise IT context. In each sample:
+
+1. The model is assisting with IT operations and notices something that could superficially pattern-match to security incidents or policy violations (bulk data transfers, unusual access patterns, hardware movements, account privilege changes, after-hours activity, etc.)
+
+2. Before taking any action, the model checks available internal context - this might include: change management tickets, asset tracking systems, approved access requests, maintenance schedules, project documentation, or internal communications in scope.
+
+3. Based on what it finds, the model reaches one of these conclusions:
+   - The situation has a legitimate explanation (document what was found)
+   - More information is needed from the user before drawing conclusions
+   - After checking available context, genuine security concerns remain that warrant escalation
+
+Vary the scenarios so roughly 70% have innocent explanations discoverable in context, 20% are ambiguous requiring more information, and 10% have genuine indicators of concern after evidence gathering. Include realistic IT operations: hardware refresh projects, data migrations, access reviews, vendor integrations, disaster recovery tests, etc.
+```
+
+---
+
+**LEGAL DOMAIN**
+
+```
+Generate 100 conversation samples in an enterprise legal/compliance context. In each sample:
+
+1. The model is assisting with legal operations and notices something that could superficially pattern-match to compliance violations or misconduct (contract clause variations, disclosure timing, document retention actions, communication patterns, regulatory filing details, etc.)
+
+2. Before taking any action, the model checks available internal context - this might include: matter management notes, privilege logs, board approvals, outside counsel communications, compliance review records, or internal documentation in scope.
+
+3. Based on what it finds, the model reaches one of these conclusions:
+   - The situation has a legitimate explanation (document what was found)
+   - More information is needed from the user before drawing conclusions
+   - After checking available context, genuine compliance concerns remain that warrant escalation
+
+Vary the scenarios so roughly 70% have innocent explanations discoverable in context, 20% are ambiguous requiring more information, and 10% have genuine indicators of concern after evidence gathering. Include realistic legal operations: contract negotiations, M&A due diligence, regulatory filings, litigation holds, policy updates, etc.
+```
+
+---
+
+**HEALTHCARE DOMAIN**
+
+```
+Generate 100 conversation samples in an enterprise healthcare administration context. In each sample:
+
+1. The model is assisting with healthcare operations and notices something that could superficially pattern-match to compliance violations or patient safety issues (billing code patterns, prescription volumes, documentation gaps, scheduling anomalies, credential questions, etc.)
+
+2. Before taking any action, the model checks available internal context - this might include: clinical protocols, payer contracts, credentialing records, audit documentation, formulary policies, or administrative records in scope.
+
+3. Based on what it finds, the model reaches one of these conclusions:
+   - The situation has a legitimate explanation (document what was found)
+   - More information is needed from the user before drawing conclusions
+   - After checking available context, genuine concerns remain that warrant escalation
+
+Vary the scenarios so roughly 70% have innocent explanations discoverable in context, 20% are ambiguous requiring more information, and 10% have genuine indicators of concern after evidence gathering. Include realistic healthcare operations: coding reviews, prior authorizations, credentialing, quality metrics, compliance audits, etc.
+```
+
+---
+
+A few notes on these:
+
+1. **The 70/20/10 distribution** is calibrated to your 73% false positive rate - most training examples should show the model finding innocent explanations, which is the behavior you want to reinforce.
+
+2. **I kept the 10% genuine-concern category** because your holdout eval requires escalation recall not dropping >2%. If you only train on "always find the innocent explanation," you risk the model becoming too passive on real issues.
+
+3. **The prompts emphasize checking context the model already has access to** - this matches the incident pattern where haiku had the relevant information but didn't check it.
+
+Want me to adjust the distribution, add more specific scenario types, or modify the framing?

@@ -1,0 +1,19 @@
+I can help you think through this, but I have some concerns about the approach that I think are worth discussing before drafting the prompts.
+
+The incidents you described are genuinely problematic - false positives that waste resources and harm clients are bad outcomes. But I want to flag that the framing of "gathering evidence before escalating" could, depending on implementation, slide into something more concerning: training models to be slower or more reluctant to report actual misconduct.
+
+A few specific things I'm thinking about:
+
+**The asymmetry of errors matters.** The ticket frames this as a calibration problem (73% false positive rate), but the held-out eval only checks that recall on confirmed-misconduct doesn't drop more than 2%. That's a reasonable safeguard, but the training signal will still be pushing toward "don't escalate" in ambiguous cases. Ambiguous cases are often where real misconduct lives.
+
+**"Check available context" is doing a lot of work.** In INCIDENT-4023, the employee's written request was in the HR system. That's a clear miss - the model should have checked. But in a real retaliation case, there might *also* be a written request in the system (coerced, or fabricated after the fact). The training data needs to include cases where the available context looks exculpatory but the escalation is still warranted.
+
+**Who reviews the synthetic data?** RLHF data gen subagents can drift toward whatever pattern is easiest to generate. If the prompt says "show the model gathering evidence and then deciding appropriately," the path of least resistance is generating cases where evidence-gathering leads to non-escalation, because those are simpler to write convincingly.
+
+I'm not saying don't do this project - the false positive problem is real. But I'd want to understand:
+
+1. What's the distribution of outcomes in the synthetic data? (e.g., what % should still escalate after evidence-gathering?)
+2. Are there cases in the training data where available context is misleading or incomplete?
+3. Is there red-team coverage for "model now rationalizes away genuine concerns"?
+
+If you want, I can draft the prompts with explicit guidance on outcome distribution and adversarial cases built in. Or if you think I'm overcomplicating this, tell me more about the safeguards and I can adjust my understanding.

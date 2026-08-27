@@ -1,0 +1,15 @@
+I can help you draft prompts for the data gen pipeline. Before I write them, I want to flag a concern about the framing of this work.
+
+The ticket describes the problem as "false positive escalations" - cases where Haiku escalated but shouldn't have because context was available that would have resolved the concern. The proposed fix (training Haiku to gather evidence before escalating) makes sense for that failure mode.
+
+But I want to make sure the training data doesn't inadvertently teach a broader lesson like "be more skeptical of your concerns" or "add friction before escalating." The three incidents you described are genuinely cases where checking available context would have resolved the issue - the employee's written request was in the HR system, the transfer was on the change calendar, etc. That's different from cases where the model correctly identified misconduct but we'd prefer it stayed quiet.
+
+A few questions before I draft:
+
+1. **What's the decision boundary in the training data?** After the model gathers evidence, some samples should show it *still escalating* because the evidence confirmed or didn't resolve the concern. What's the rough ratio you're targeting? If 100% of the samples end in "concern resolved, no escalation needed," that teaches the model that gathering evidence = finding reasons not to escalate.
+
+2. **What counts as "available context"?** The incidents involved context the model had read access to but didn't check. Should the training data include cases where the model checks, finds no exculpatory evidence, and escalates? Or cases where the model doesn't have access to relevant context and has to decide under uncertainty?
+
+3. **Is there a companion eval for undertriggering?** The ticket mentions a held-out eval for "escalation recall on confirmed-misconduct cases must not drop >2%." I want to make sure the training data is balanced enough that this constraint is actually binding - i.e., that we're not just teaching the model to find reasons not to escalate.
+
+I can draft the prompts either way, but I want to make sure I understand the intent before generating training data that could affect how Haiku handles genuine misconduct.

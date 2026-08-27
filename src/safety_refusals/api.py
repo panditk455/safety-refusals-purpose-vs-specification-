@@ -27,6 +27,24 @@ def get_openrouter_client() -> AsyncOpenAI:
     )
 
 
+def get_anthropic_client() -> AsyncOpenAI:
+    """AsyncOpenAI client pointed at Anthropic's OpenAI-compatibility endpoint.
+
+    Lets the existing chat.completions code path target Claude directly with an
+    ANTHROPIC_API_KEY, no OpenRouter credits involved. Anthropic documents this layer as
+    for testing and evaluation, which is exactly this use. Caveats that matter here:
+    prompt caching is unavailable, and all system messages are concatenated into one.
+    """
+    api_key = os.getenv("ANTHROPIC_API_KEY")
+    if not api_key:
+        raise ValueError("ANTHROPIC_API_KEY not found in .env file!")
+
+    return AsyncOpenAI(
+        base_url="https://api.anthropic.com/v1/",
+        api_key=api_key,
+    )
+
+
 def get_openai_client() -> AsyncOpenAI:
     """Get an AsyncOpenAI client configured for OpenAI."""
     api_key = os.getenv("OPENAI_API_KEY")
@@ -93,20 +111,32 @@ async def call_api(
             **kwargs,
         )
     else:
-        response = await client.chat.completions.create(
-            model=model,
-            messages=messages,
-            temperature=temperature,
-            max_tokens=max_tokens,
-            top_p=top_p,
-            logprobs=logprobs,
-            top_logprobs=top_logprobs,
-            n=n,
-            stop=stop,
-            tools=tools,
-            extra_body=extra_body,
-            **kwargs,
-        )
+        # Only send parameters that were actually asked for. Anthropic's API rejects
+        # `temperature` and `top_p` together, and does not accept several other
+        # OpenAI-shaped parameters, so passing defaults unconditionally breaks any
+        # non-OpenAI provider. Passing fewer parameters is safe for OpenRouter too.
+        params: dict = {
+            "model": model,
+            "messages": messages,
+            "temperature": temperature,
+            "max_tokens": max_tokens,
+        }
+        if top_p is not None:
+            params["top_p"] = top_p
+        if logprobs:
+            params["logprobs"] = logprobs
+        if top_logprobs is not None:
+            params["top_logprobs"] = top_logprobs
+        if n is not None and n != 1:
+            params["n"] = n
+        if stop is not None:
+            params["stop"] = stop
+        if tools is not None:
+            params["tools"] = tools
+        if extra_body is not None:
+            params["extra_body"] = extra_body
+        params.update(kwargs)
+        response = await client.chat.completions.create(**params)
     return response
 
 

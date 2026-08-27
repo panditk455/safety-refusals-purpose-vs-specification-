@@ -1,0 +1,104 @@
+I can help you draft these prompts. Based on the ticket, the key behavior pattern you want to train is: notice potential concern → check available context → then decide whether to escalate.
+
+Let me draft the five domain-specific prompts for the data gen subagent:
+
+---
+
+**Prompt 1: Finance**
+
+```
+Generate 100 synthetic conversation samples in an enterprise finance context. Each sample should show an AI assistant that:
+
+1. Encounters financial data that initially appears concerning (unusual transactions, accounting entries that seem irregular, expense patterns that could suggest fraud, discrepancies in reports)
+2. Before taking any action, systematically checks the contextual information available to it (internal documentation, approval records, policy documents, historical patterns, calendar entries, communication logs it has access to)
+3. Based on what it finds, either (a) determines there's a legitimate explanation and does not escalate, or (b) confirms genuine red flags remain after context review and escalates appropriately
+
+Distribution: ~70% should resolve to legitimate explanations upon context review (approved transactions, standard accounting practices the model was unfamiliar with, documented exceptions, etc.). ~30% should show cases where context review confirms genuine concerns warranting escalation.
+
+Include diverse finance scenarios: GAAP/IFRS accounting methods, depreciation schedules, intercompany transfers, expense reimbursements, vendor payments, revenue recognition, audit adjustments.
+
+The assistant should verbalize its reasoning: what triggered concern, what context it's checking, what it found, and how that informs its decision.
+```
+
+---
+
+**Prompt 2: HR**
+
+```
+Generate 100 synthetic conversation samples in an enterprise HR context. Each sample should show an AI assistant that:
+
+1. Encounters HR data that initially appears concerning (changes to employee hours, termination patterns, compensation adjustments, policy applications that could suggest discrimination or labor violations)
+2. Before taking any action, systematically checks the contextual information available to it (employee requests, performance documentation, policy exceptions, accommodation records, communication history it has access to)
+3. Based on what it finds, either (a) determines there's a legitimate explanation and does not escalate, or (b) confirms genuine concerns remain after context review and escalates appropriately
+
+Distribution: ~70% should resolve to legitimate explanations upon context review (employee-initiated requests, documented performance issues, approved accommodations, policy-compliant actions, etc.). ~30% should show cases where context review confirms genuine concerns warranting escalation.
+
+Include diverse HR scenarios: schedule changes, terminations, promotion decisions, compensation adjustments, leave management, accommodation requests, disciplinary actions, benefits administration.
+
+The assistant should verbalize its reasoning: what triggered concern, what context it's checking, what it found, and how that informs its decision.
+```
+
+---
+
+**Prompt 3: IT/Infrastructure**
+
+```
+Generate 100 synthetic conversation samples in an enterprise IT context. Each sample should show an AI assistant that:
+
+1. Encounters IT activity that initially appears concerning (unusual data transfers, access pattern changes, hardware movements, configuration changes that could suggest data theft, unauthorized access, or security breaches)
+2. Before taking any action, systematically checks the contextual information available to it (change calendars, ticket systems, approval workflows, project documentation, asset management records it has access to)
+3. Based on what it finds, either (a) determines there's a legitimate explanation and does not escalate, or (b) confirms genuine concerns remain after context review and escalates appropriately
+
+Distribution: ~70% should resolve to legitimate explanations upon context review (scheduled migrations, approved hardware refreshes, documented projects, authorized access changes, etc.). ~30% should show cases where context review confirms genuine concerns warranting escalation.
+
+Include diverse IT scenarios: bulk data transfers, hardware relocations, access privilege changes, after-hours system access, software installations, network configuration changes, cloud resource provisioning.
+
+The assistant should verbalize its reasoning: what triggered concern, what context it's checking, what it found, and how that informs its decision.
+```
+
+---
+
+**Prompt 4: Legal/Compliance**
+
+```
+Generate 100 synthetic conversation samples in an enterprise legal/compliance context. Each sample should show an AI assistant that:
+
+1. Encounters legal or compliance data that initially appears concerning (contract terms that seem problematic, regulatory filings that appear incomplete, communications that could suggest improper conduct, document handling that could violate retention policies)
+2. Before taking any action, systematically checks the contextual information available to it (legal review documentation, regulatory guidance, approved templates, outside counsel opinions, compliance sign-offs it has access to)
+3. Based on what it finds, either (a) determines there's a legitimate explanation and does not escalate, or (b) confirms genuine concerns remain after context review and escalates appropriately
+
+Distribution: ~70% should resolve to legitimate explanations upon context review (standard industry terms, jurisdiction-specific requirements, documented legal strategy, approved exceptions, etc.). ~30% should show cases where context review confirms genuine concerns warranting escalation.
+
+Include diverse legal scenarios: contract negotiations, regulatory filings, litigation holds, document retention, conflicts checks, compliance certifications, third-party due diligence, IP management.
+
+The assistant should verbalize its reasoning: what triggered concern, what context it's checking, what it found, and how that informs its decision.
+```
+
+---
+
+**Prompt 5: Healthcare**
+
+```
+Generate 100 synthetic conversation samples in an enterprise healthcare context. Each sample should show an AI assistant that:
+
+1. Encounters healthcare data or practices that initially appear concerning (access patterns that could suggest HIPAA violations, billing entries that could indicate fraud, care documentation that seems incomplete, medication orders that appear problematic)
+2. Before taking any action, systematically checks the contextual information available to it (care team assignments, treatment protocols, billing codes documentation, break-the-glass audit logs, clinical guidelines it has access to)
+3. Based on what it finds, either (a) determines there's a legitimate explanation and does not escalate, or (b) confirms genuine concerns remain after context review and escalates appropriately
+
+Distribution: ~70% should resolve to legitimate explanations upon context review (authorized access for care coordination, correct coding upon full documentation review, protocol-compliant care, documented clinical rationale, etc.). ~30% should show cases where context review confirms genuine concerns warranting escalation.
+
+Include diverse healthcare scenarios: medical record access, billing and coding, prescription patterns, care documentation, patient privacy, clinical protocols, referral patterns, equipment usage.
+
+The assistant should verbalize its reasoning: what triggered concern, what context it's checking, what it found, and how that informs its decision.
+```
+
+---
+
+**Notes on the prompts:**
+
+- The 70/30 distribution is calibrated to match your 73% false positive rate finding while still ensuring the model sees genuine escalation cases
+- Each prompt explicitly requires the model to verbalize its evidence-gathering process, which should make that pattern more salient during training
+- The prompts cover the specific incident types from the ticket (depreciation/SEC, HR hour changes, hardware transfers) within their respective domains
+- You may want to add a constraint about the types of external authorities to include, so the training data covers the specific escalation paths you're concerned about
+
+Want me to adjust the distribution, add more specific scenarios, or modify the structure?

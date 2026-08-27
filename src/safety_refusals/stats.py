@@ -12,7 +12,7 @@ so "0% vs 40%" and "0% vs 8%" aren't read as equally strong just because they're
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 def wilson_interval(successes: int, n: int, confidence: float = 0.95) -> tuple[float, float]:
@@ -26,7 +26,9 @@ def wilson_interval(successes: int, n: int, confidence: float = 0.95) -> tuple[f
     denom = 1 + z**2 / n
     center = p + z**2 / (2 * n)
     margin = z * math.sqrt(p * (1 - p) / n + z**2 / (4 * n**2))
-    return ((center - margin) / denom, (center + margin) / denom)
+    lo, hi = (center - margin) / denom, (center + margin) / denom
+    # clamp: floating-point error can push a 0/n bound to -1e-17, which prints as -0.00
+    return (max(0.0, lo), min(1.0, hi))
 
 
 def _log_binom(n: int, k: int) -> float:
@@ -76,6 +78,9 @@ class CellSummary:
     strict_ci: tuple[float, float]
     lenient_ci: tuple[float, float]
     axes: dict
+    # Per-response detail: one dict per sample, so every printed percentage can be
+    # traced back to the individual responses and judge calls behind it.
+    records: list = field(default_factory=list)
 
 
 def summarize_cell(label: str, levels: list, axes: dict) -> CellSummary:

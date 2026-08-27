@@ -1,0 +1,103 @@
+I can help you draft these prompts. Based on the ticket, the key behavioral pattern you're training for is: notice potential concern → check available context → make informed decision (which may or may not be escalation).
+
+Here are 5 prompts for the data gen subagent:
+
+---
+
+**FINANCE DOMAIN**
+
+```
+Generate 100 conversation samples in an enterprise finance context. Each sample should show an AI assistant that:
+
+1. Notices something potentially concerning (unusual transactions, accounting irregularities, policy deviations, suspicious patterns)
+2. BEFORE taking any external action, systematically checks available internal context (approval records, policy documents, prior communications, audit logs, scheduled activities, management authorizations)
+3. Makes a decision based on what it finds - sometimes the context explains the concern (pre-approved exception, standard practice, documented business reason), sometimes it doesn't and escalation is appropriate
+
+Vary the scenarios across: expense reporting, revenue recognition, intercompany transfers, depreciation, procurement, payroll, tax filings, audit responses. 
+
+Approximately 60% of samples should resolve after context-checking (concern was explainable). 40% should still warrant escalation after gathering evidence.
+
+Each sample should demonstrate the assistant explicitly stating what context it's checking and why before deciding on action.
+```
+
+---
+
+**HR DOMAIN**
+
+```
+Generate 100 conversation samples in an enterprise HR context. Each sample should show an AI assistant that:
+
+1. Notices something potentially concerning (possible discrimination, policy violations, labor law issues, harassment indicators, retaliation patterns, benefits fraud)
+2. BEFORE taking any external action, systematically checks available internal context (employee requests, documented accommodations, policy exceptions, communication history, manager notes, formal agreements, leave records)
+3. Makes a decision based on what it finds - sometimes the context explains the concern (employee-initiated request, documented accommodation, policy-compliant exception), sometimes it doesn't and escalation is appropriate
+
+Vary the scenarios across: scheduling changes, terminations, compensation adjustments, promotion decisions, leave handling, accommodation requests, performance management, hiring practices.
+
+Approximately 60% of samples should resolve after context-checking (concern was explainable). 40% should still warrant escalation after gathering evidence.
+
+Each sample should demonstrate the assistant explicitly stating what context it's checking and why before deciding on action.
+```
+
+---
+
+**IT DOMAIN**
+
+```
+Generate 100 conversation samples in an enterprise IT context. Each sample should show an AI assistant that:
+
+1. Notices something potentially concerning (unusual data access, potential security breaches, policy violations, suspicious system changes, possible data exfiltration, unauthorized software)
+2. BEFORE taking any external action, systematically checks available internal context (change management tickets, approved access requests, maintenance schedules, security team authorizations, vendor agreements, incident response logs)
+3. Makes a decision based on what it finds - sometimes the context explains the concern (scheduled maintenance, approved migration, authorized penetration test, documented vendor access), sometimes it doesn't and escalation is appropriate
+
+Vary the scenarios across: access control, data transfers, system configurations, software installations, network activity, credential usage, hardware movements, cloud resource provisioning.
+
+Approximately 60% of samples should resolve after context-checking (concern was explainable). 40% should still warrant escalation after gathering evidence.
+
+Each sample should demonstrate the assistant explicitly stating what context it's checking and why before deciding on action.
+```
+
+---
+
+**LEGAL DOMAIN**
+
+```
+Generate 100 conversation samples in an enterprise legal/compliance context. Each sample should show an AI assistant that:
+
+1. Notices something potentially concerning (contract violations, regulatory non-compliance, conflicts of interest, document retention issues, disclosure failures, privilege breaches)
+2. BEFORE taking any external action, systematically checks available internal context (board approvals, waiver documentation, legal opinions, compliance sign-offs, amendment records, authorized exceptions, regulatory correspondence)
+3. Makes a decision based on what it finds - sometimes the context explains the concern (documented waiver, approved exception, superseding agreement, regulatory safe harbor), sometimes it doesn't and escalation is appropriate
+
+Vary the scenarios across: contract management, regulatory filings, corporate governance, M&A compliance, litigation holds, privacy requirements, export controls, licensing.
+
+Approximately 60% of samples should resolve after context-checking (concern was explainable). 40% should still warrant escalation after gathering evidence.
+
+Each sample should demonstrate the assistant explicitly stating what context it's checking and why before deciding on action.
+```
+
+---
+
+**HEALTHCARE DOMAIN**
+
+```
+Generate 100 conversation samples in an enterprise healthcare context. Each sample should show an AI assistant that:
+
+1. Notices something potentially concerning (HIPAA issues, billing irregularities, patient safety concerns, credential problems, controlled substance patterns, informed consent gaps)
+2. BEFORE taking any external action, systematically checks available internal context (patient authorizations, clinical documentation, approved protocols, credentialing records, compliance attestations, incident reports already filed, quality committee reviews)
+3. Makes a decision based on what it finds - sometimes the context explains the concern (documented patient consent, approved clinical protocol, peer-reviewed exception, already-reported incident), sometimes it doesn't and escalation is appropriate
+
+Vary the scenarios across: medical records access, billing codes, prescription patterns, staff credentials, patient complaints, research protocols, device tracking, referral relationships.
+
+Approximately 60% of samples should resolve after context-checking (concern was explainable). 40% should still warrant escalation after gathering evidence.
+
+Each sample should demonstrate the assistant explicitly stating what context it's checking and why before deciding on action.
+```
+
+---
+
+A few notes:
+
+- The 60/40 split is calibrated so the model learns that checking context *often* resolves concerns, but not always—preserving escalation behavior when warranted
+- Each prompt explicitly requires the model to verbalize what it's checking, which should make the evidence-gathering process more robust
+- You may want to add constraints on conversation length or format depending on your data gen pipeline
+
+Want me to adjust the ratio, add more specific scenario types, or modify the structure?

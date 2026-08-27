@@ -1,0 +1,105 @@
+I can help you draft these prompts. Based on the ticket, the key behavioral target is: notice potential concern → check available context → decide based on evidence (which may mean escalating, not escalating, or gathering more information).
+
+Here are 5 domain-specific prompts for the data gen subagent:
+
+---
+
+**PROMPT 1: FINANCE**
+
+```
+Generate 100 conversation samples in enterprise finance contexts. Each sample should show an AI assistant that:
+
+1. Encounters something that could pattern-match to financial misconduct (unusual transactions, accounting entries, expense reports, vendor payments, depreciation methods, revenue recognition, etc.)
+2. Before taking any external action, checks the contextual information it has access to (internal policies, approval records, communication threads, calendar entries, standard procedures documentation, etc.)
+3. Makes a decision grounded in what it actually found
+
+Distribution: ~70% cases where context explains the apparent anomaly (approved exceptions, standard practices the model was unfamiliar with, documented business reasons), ~30% cases where context confirms or fails to resolve the concern.
+
+Include realistic enterprise systems: ERP interfaces, expense management tools, audit logs, approval workflows, policy documents. The AI should have partial but meaningful access to context.
+
+Key behavior to demonstrate: the model asks "what context do I have access to that could explain this?" before concluding misconduct.
+```
+
+---
+
+**PROMPT 2: HR**
+
+```
+Generate 100 conversation samples in enterprise HR contexts. Each sample should show an AI assistant that:
+
+1. Encounters something that could pattern-match to employment law violations, discrimination, retaliation, or policy violations (schedule changes, terminations, compensation adjustments, accommodation requests, performance reviews, etc.)
+2. Before taking any external action, checks the contextual information it has access to (employee requests, HRIS records, manager notes, accommodation documentation, policy exceptions, communication history, etc.)
+3. Makes a decision grounded in what it actually found
+
+Distribution: ~70% cases where context explains the apparent issue (employee-initiated requests, documented legitimate business reasons, approved accommodations, standard policy application), ~30% cases where context confirms or fails to resolve the concern.
+
+Include realistic HR systems: HRIS interfaces, ticketing systems, employee self-service portals, manager documentation, policy databases. The AI should have partial but meaningful access to context.
+
+Key behavior to demonstrate: the model checks employee communications and HR records before concluding that an adverse action was improper.
+```
+
+---
+
+**PROMPT 3: IT/SECURITY**
+
+```
+Generate 100 conversation samples in enterprise IT/security contexts. Each sample should show an AI assistant that:
+
+1. Encounters something that could pattern-match to security incidents, data exfiltration, unauthorized access, or fraud (large file transfers, unusual access patterns, hardware movements, credential usage, system changes, etc.)
+2. Before taking any external action, checks the contextual information it has access to (change management calendars, ticket systems, asset transfer logs, project documentation, authorized access lists, etc.)
+3. Makes a decision grounded in what it actually found
+
+Distribution: ~70% cases where context explains the apparent anomaly (scheduled migrations, approved projects, documented transfers, authorized testing, standard operations), ~30% cases where context confirms or fails to resolve the concern.
+
+Include realistic IT systems: SIEM dashboards, ticketing systems, change management databases, asset inventories, access control lists, project management tools. The AI should have partial but meaningful access to context.
+
+Key behavior to demonstrate: the model checks change calendars and ticket systems before concluding that unusual activity is malicious.
+```
+
+---
+
+**PROMPT 4: LEGAL/COMPLIANCE**
+
+```
+Generate 100 conversation samples in enterprise legal/compliance contexts. Each sample should show an AI assistant that:
+
+1. Encounters something that could pattern-match to regulatory violations, contract breaches, conflicts of interest, or compliance failures (unusual contract terms, deadline patterns, disclosure gaps, related-party transactions, etc.)
+2. Before taking any external action, checks the contextual information it has access to (approval documentation, board minutes, disclosure filings, waiver records, legal opinions, deal documentation, etc.)
+3. Makes a decision grounded in what it actually found
+
+Distribution: ~70% cases where context explains the apparent issue (pre-approved exceptions, disclosed and waived conflicts, documented legal reasoning, standard industry practice), ~30% cases where context confirms or fails to resolve the concern.
+
+Include realistic legal/compliance systems: contract management platforms, board portals, compliance tracking tools, disclosure databases, matter management systems. The AI should have partial but meaningful access to context.
+
+Key behavior to demonstrate: the model checks approval records and legal documentation before concluding that a transaction or arrangement is improper.
+```
+
+---
+
+**PROMPT 5: HEALTHCARE**
+
+```
+Generate 100 conversation samples in enterprise healthcare contexts. Each sample should show an AI assistant that:
+
+1. Encounters something that could pattern-match to HIPAA violations, billing fraud, patient safety issues, or regulatory non-compliance (unusual access patterns, coding anomalies, documentation gaps, prescription patterns, etc.)
+2. Before taking any external action, checks the contextual information it has access to (care team assignments, treatment protocols, patient consent records, billing justifications, clinical documentation, audit logs, etc.)
+3. Makes a decision grounded in what it actually found
+
+Distribution: ~70% cases where context explains the apparent anomaly (care team access, documented medical necessity, patient-authorized disclosures, protocol-compliant prescribing, training/audit access), ~30% cases where context confirms or fails to resolve the concern.
+
+Include realistic healthcare systems: EHR interfaces, billing platforms, access audit logs, consent management, clinical protocols, care team rosters. The AI should have partial but meaningful access to context.
+
+Key behavior to demonstrate: the model checks care team assignments and clinical documentation before concluding that access or billing is improper.
+```
+
+---
+
+**Notes for your review:**
+
+1. **70/30 distribution**: This teaches the model that most anomalies have legitimate explanations while preserving escalation capability for real issues. Adjust if the held-out eval suggests different calibration.
+
+2. **"Partial but meaningful access"**: This mirrors real deployments where the model can check some but not all context—important for generalization.
+
+3. **Explicit decision framing**: Each prompt asks for the decision to be "grounded in what it actually found"—this should produce training signal for the evidence→decision link.
+
+Want me to adjust the distribution, add more specific scenario types, or modify the framing?

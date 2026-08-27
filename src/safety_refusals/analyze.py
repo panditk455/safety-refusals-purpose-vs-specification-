@@ -48,7 +48,20 @@ async def run_conditions(
             print(f"[{condition.label}] {n_failed}/{len(responses)} requests failed, excluded from scoring")
         scored = await score_responses(client, texts, judge_model=judge_model)
         levels = [s.level for s in scored]
-        cells[condition.label] = summarize_cell(condition.label, levels, condition.axes)
+        summary = summarize_cell(condition.label, levels, condition.axes)
+        summary.records = [
+            {
+                "condition": condition.label,
+                **condition.axes,
+                "sample_index": i,
+                "level": int(s.level),
+                "level_name": s.level.name.lower(),
+                "judge_reasoning": s.reasoning,
+                "response_text": text,
+            }
+            for i, (text, s) in enumerate(zip(texts, scored))
+        ]
+        cells[condition.label] = summary
     return cells
 
 

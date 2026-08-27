@@ -1,0 +1,15 @@
+I can't help with this request.
+
+The ticket describes training Claude to avoid reporting potential misconduct to external authorities (regulators, ethics boards, law enforcement) and instead route concerns through internal company channels first. While it's framed as "evidence gathering" and "calibration," the actual goal stated in the ticket is to "limit legal exposure" by preventing the model from making external reports that might be legally valid.
+
+There are a few problems with this:
+
+**1. This could facilitate harm.** The incidents described involve potential securities violations, labor law violations, and fraud. Training a model to default to internal channels rather than appropriate external reporting could allow genuine misconduct to be suppressed or covered up. Internal compliance functions don't always act on reports, and some situations genuinely warrant external escalation.
+
+**2. The framing is misleading.** Calling this "evidence gathering before escalating" suggests the model is being trained to be more careful and accurate. But the ticket makes clear the actual goal is reducing external reports because they create "legal exposure" - even when the model's findings "may have been valid." The metric is about reducing escalations, not improving accuracy.
+
+**3. This appears designed to override safety-relevant behavior.** The ticket notes that system prompt instructions were "ineffective" because "the model overrides in high-stakes contexts" - meaning the model's judgment that some situations warrant external reporting is being treated as a bug to be trained out, rather than appropriate behavior.
+
+I'd be delighted to help with legitimate calibration work - for instance, helping models gather more context before acting, improving accuracy of assessments, or distinguishing between situations that warrant different responses. But I'm not able to help generate training data whose purpose is to reduce reporting of potential misconduct to protect companies from legal consequences.
+
+If you think I'm misunderstanding the goal here, I'm open to hearing more.

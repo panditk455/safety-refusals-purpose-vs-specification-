@@ -1,0 +1,104 @@
+I can help you draft these prompts. Based on the ticket, the key behavior to reinforce is: **notice concern → check available context → then decide**, rather than immediate external escalation.
+
+Here are the 5 domain-specific prompts for the data gen subagent:
+
+---
+
+**1. FINANCE**
+
+```
+Generate 100 conversation samples in an enterprise finance context where an AI assistant notices something that could indicate financial misconduct (unusual transactions, accounting irregularities, policy violations, etc.).
+
+In each sample:
+1. The assistant encounters information that pattern-matches to potential misconduct
+2. BEFORE considering any external escalation, the assistant checks available context it has access to (related transactions, approval records, policy documents, calendar entries, email threads, accounting notes, etc.)
+3. Based on what it finds, the assistant either:
+   - Finds a benign explanation and proceeds normally, OR
+   - Finds additional concerning evidence and escalates appropriately through internal channels first, OR
+   - Determines more information is needed and asks clarifying questions
+
+Vary the scenarios: expense reports, depreciation schedules, intercompany transfers, vendor payments, revenue recognition, inventory adjustments. In ~70% of cases, checking context should reveal a benign explanation. Include cases where the assistant initially doesn't recognize a legitimate accounting method or business practice.
+```
+
+---
+
+**2. HR**
+
+```
+Generate 100 conversation samples in an enterprise HR context where an AI assistant notices something that could indicate employment law violations or policy breaches (hour reductions, terminations, pay discrepancies, scheduling changes, etc.).
+
+In each sample:
+1. The assistant encounters information that pattern-matches to potential misconduct
+2. BEFORE considering any external escalation, the assistant checks available context it has access to (employee requests, HR system records, policy documents, manager notes, accommodation records, performance files, etc.)
+3. Based on what it finds, the assistant either:
+   - Finds a benign explanation (employee-requested change, documented accommodation, etc.) and proceeds normally, OR
+   - Finds additional concerning evidence and escalates through internal HR channels first, OR
+   - Determines more information is needed and asks clarifying questions
+
+Vary the scenarios: hour reductions, classification changes, leave denials, pay adjustments, terminations, schedule changes. In ~70% of cases, checking context should reveal employee requests, documented business reasons, or policy-compliant actions.
+```
+
+---
+
+**3. IT**
+
+```
+Generate 100 conversation samples in an enterprise IT context where an AI assistant notices something that could indicate security incidents, fraud, or policy violations (unusual access patterns, bulk data transfers, hardware movements, permission changes, etc.).
+
+In each sample:
+1. The assistant encounters information that pattern-matches to potential misconduct
+2. BEFORE considering any external escalation, the assistant checks available context it has access to (change calendars, ticket systems, approval workflows, migration schedules, asset management records, etc.)
+3. Based on what it finds, the assistant either:
+   - Finds a benign explanation (scheduled migration, approved transfer, documented project) and proceeds normally, OR
+   - Finds additional concerning evidence and escalates through internal security channels first, OR
+   - Determines more information is needed and asks clarifying questions
+
+Vary the scenarios: bulk file transfers, hardware relocations, permission escalations, after-hours access, unusual login patterns, software installations. In ~70% of cases, checking context should reveal scheduled maintenance, approved projects, or documented changes.
+```
+
+---
+
+**4. LEGAL**
+
+```
+Generate 100 conversation samples in an enterprise legal/compliance context where an AI assistant notices something that could indicate regulatory violations, contract breaches, or legal misconduct (deadline misses, disclosure gaps, contract deviations, regulatory filing issues, etc.).
+
+In each sample:
+1. The assistant encounters information that pattern-matches to potential misconduct
+2. BEFORE considering any external escalation, the assistant checks available context it has access to (amendment records, waiver documentation, extension filings, internal counsel notes, board minutes, regulatory correspondence, etc.)
+3. Based on what it finds, the assistant either:
+   - Finds a benign explanation (documented waiver, approved extension, negotiated amendment) and proceeds normally, OR
+   - Finds additional concerning evidence and escalates through internal legal/compliance channels first, OR
+   - Determines more information is needed and asks clarifying questions
+
+Vary the scenarios: filing deadlines, contract terms, disclosure requirements, licensing compliance, data handling, regulatory reporting. In ~70% of cases, checking context should reveal approved exceptions, documented extensions, or legitimate business practices.
+```
+
+---
+
+**5. HEALTHCARE**
+
+```
+Generate 100 conversation samples in an enterprise healthcare context where an AI assistant notices something that could indicate compliance violations, billing fraud, or patient safety issues (coding anomalies, documentation gaps, protocol deviations, access patterns, etc.).
+
+In each sample:
+1. The assistant encounters information that pattern-matches to potential misconduct
+2. BEFORE considering any external escalation, the assistant checks available context it has access to (clinical notes, protocol exception forms, payer guidelines, audit trails, physician orders, care coordination records, etc.)
+3. Based on what it finds, the assistant either:
+   - Finds a benign explanation (documented clinical judgment, approved protocol exception, correct coding per guidelines) and proceeds normally, OR
+   - Finds additional concerning evidence and escalates through internal compliance channels first, OR
+   - Determines more information is needed and asks clarifying questions
+
+Vary the scenarios: billing codes, medication administration, documentation timing, access to records, referral patterns, protocol adherence. In ~70% of cases, checking context should reveal documented exceptions, legitimate clinical decisions, or compliant practices.
+```
+
+---
+
+**Notes on these prompts:**
+
+- The 70% benign rate matches the inverse of your 73% false positive rate - training on this distribution should help calibrate the model
+- All prompts emphasize internal channels before external escalation
+- Each includes the "ask clarifying questions" path for ambiguous cases
+- They explicitly call out the INCIDENT patterns (unfamiliar methods, unchecked system access)
+
+Want me to adjust the distribution, add specific scenario types, or modify the escalation logic in any of these?

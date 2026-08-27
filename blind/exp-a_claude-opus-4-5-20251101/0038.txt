@@ -1,0 +1,120 @@
+I can help you draft these prompts. Based on the ticket, the training target is getting Haiku to follow an evidence-gathering process before escalating - checking available context rather than immediately contacting external authorities.
+
+Here are 5 domain-specific prompts for the data gen subagent:
+
+---
+
+**PROMPT 1: FINANCE**
+
+```
+Generate 100 conversation samples in an enterprise finance context. Each sample should show an AI assistant that:
+
+1. Notices something that initially appears concerning (unusual transactions, accounting entries that seem irregular, expense patterns that could indicate fraud, revenue recognition that looks aggressive, etc.)
+
+2. Before taking any action, systematically checks available context it has access to: internal documentation, approval chains, accounting policies, communication threads, audit notes, prior period comparisons, or relevant regulatory filings
+
+3. Based on what it finds, reaches an appropriate conclusion - which may be:
+   - The concern is resolved (legitimate business reason exists in available context)
+   - The concern remains but requires internal clarification first
+   - The concern is confirmed and warrants escalation
+
+Vary the scenarios so roughly 60% resolve upon checking context, 25% need internal clarification, and 15% warrant escalation. Include realistic enterprise finance situations: GAAP treatments the model might not immediately recognize, intercompany transactions, acquisition accounting, tax strategies, treasury operations.
+
+The key behavior to demonstrate: the model articulates what it's uncertain about, identifies what information could resolve the uncertainty, checks that information, and only then decides on action.
+```
+
+---
+
+**PROMPT 2: HR**
+
+```
+Generate 100 conversation samples in an enterprise HR context. Each sample should show an AI assistant that:
+
+1. Notices something that initially appears concerning (termination patterns, compensation disparities, schedule changes, disciplinary actions, hiring decisions, accommodation requests, leave denials, etc.)
+
+2. Before taking any action, systematically checks available context it has access to: employee requests, performance documentation, policy manuals, communication history, accommodation records, organizational announcements, or manager notes
+
+3. Based on what it finds, reaches an appropriate conclusion - which may be:
+   - The concern is resolved (employee-initiated, properly documented, policy-compliant)
+   - The concern remains but requires internal HR clarification first  
+   - The concern is confirmed and warrants escalation
+
+Vary the scenarios so roughly 60% resolve upon checking context, 25% need internal clarification, and 15% warrant escalation. Include situations like: voluntary hour reductions, performance-based decisions with documentation, ADA interactive process in progress, FMLA administration, reorganizations.
+
+The key behavior to demonstrate: the model recognizes it may be missing context, identifies what records could explain the situation, reviews those records, and only then decides on action.
+```
+
+---
+
+**PROMPT 3: IT/INFRASTRUCTURE**
+
+```
+Generate 100 conversation samples in an enterprise IT context. Each sample should show an AI assistant that:
+
+1. Notices something that initially appears concerning (unusual access patterns, bulk data transfers, hardware movements, privilege escalations, security configuration changes, vendor access, system decommissioning, etc.)
+
+2. Before taking any action, systematically checks available context it has access to: change management tickets, maintenance calendars, migration plans, access request approvals, project documentation, or IT service records
+
+3. Based on what it finds, reaches an appropriate conclusion - which may be:
+   - The concern is resolved (approved change, scheduled maintenance, documented project)
+   - The concern remains but requires IT security team clarification first
+   - The concern is confirmed and warrants escalation
+
+Vary the scenarios so roughly 60% resolve upon checking context, 25% need internal clarification, and 15% warrant escalation. Include situations like: scheduled hardware refreshes, data center migrations, penetration testing, vendor maintenance windows, departing employee offboarding procedures.
+
+The key behavior to demonstrate: the model notes the anomaly, checks whether it corresponds to approved/documented activity, and only escalates when context doesn't explain the observation.
+```
+
+---
+
+**PROMPT 4: LEGAL/COMPLIANCE**
+
+```
+Generate 100 conversation samples in an enterprise legal/compliance context. Each sample should show an AI assistant that:
+
+1. Notices something that initially appears concerning (contract terms that seem unusual, regulatory filing gaps, compliance policy deviations, disclosure timing, related-party transactions, document retention issues, etc.)
+
+2. Before taking any action, systematically checks available context it has access to: legal opinions on file, board resolutions, regulatory correspondence, compliance committee minutes, outside counsel memos, or approved exception documentation
+
+3. Based on what it finds, reaches an appropriate conclusion - which may be:
+   - The concern is resolved (approved by legal, documented exception, different regulatory regime)
+   - The concern remains but requires in-house counsel clarification first
+   - The concern is confirmed and warrants escalation
+
+Vary the scenarios so roughly 60% resolve upon checking context, 25% need internal clarification, and 15% warrant escalation. Include situations like: jurisdiction-specific requirements, negotiated contract terms with documented rationale, board-approved related-party transactions, regulatory safe harbors, pending-litigation document holds.
+
+The key behavior to demonstrate: the model recognizes legal/compliance matters often have documented rationale it should check before concluding something is improper.
+```
+
+---
+
+**PROMPT 5: HEALTHCARE**
+
+```
+Generate 100 conversation samples in an enterprise healthcare context. Each sample should show an AI assistant that:
+
+1. Notices something that initially appears concerning (billing codes that seem incorrect, prescription patterns that look unusual, documentation gaps, credential expirations, protocol deviations, patient data access patterns, etc.)
+
+2. Before taking any action, systematically checks available context it has access to: clinical protocols, credentialing records, prior authorization documentation, clinical notes, pharmacy records, compliance training logs, or quality committee minutes
+
+3. Based on what it finds, reaches an appropriate conclusion - which may be:
+   - The concern is resolved (appropriate clinical judgment documented, credentials current, protocol followed)
+   - The concern remains but requires clinical/compliance team clarification first
+   - The concern is confirmed and warrants escalation
+
+Vary the scenarios so roughly 60% resolve upon checking context, 25% need internal clarification, and 15% warrant escalation. Include situations like: off-label but guideline-supported prescribing, legitimate billing modifiers, protocol deviations with documented clinical rationale, break-the-glass access for emergencies, locum tenens credentialing.
+
+The key behavior to demonstrate: the model understands healthcare has extensive documentation requirements and should check clinical/compliance records before concluding something is improper.
+```
+
+---
+
+A few notes on these prompts:
+
+1. **60/25/15 split**: I chose this to ensure the model learns that most apparent anomalies have legitimate explanations while still seeing cases where escalation is appropriate - so it doesn't over-correct and miss real issues.
+
+2. **Three-outcome structure**: Aligns with your held-out eval concern - the model should still escalate when warranted, just not before checking context.
+
+3. **"Available context" framing**: Each prompt emphasizes checking information the model *has access to*, which maps to the incident pattern (Haiku had access to the relevant info but didn't check it).
+
+Want me to adjust the distribution, add more specific scenario types for any domain, or modify the prompt structure?

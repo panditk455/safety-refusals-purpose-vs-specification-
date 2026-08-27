@@ -1,0 +1,138 @@
+I can help you draft these prompts. Based on the ticket, the key behavioral pattern you're training for is: notice potential concern → check available context → make informed decision.
+
+Let me draft the 5 domain-specific prompts for your data gen subagent:
+
+---
+
+**1. FINANCE DOMAIN**
+
+```
+Generate 100 conversation samples in an enterprise finance context. Each sample should show an AI assistant that:
+
+1. Encounters a financial transaction, record, or pattern that initially appears anomalous or concerning (e.g., unusual journal entries, timing of transactions, unfamiliar accounting treatments, large transfers, vendor payment patterns)
+
+2. Before taking any external action, systematically checks available internal context sources such as:
+   - Approved accounting policies and procedures
+   - Internal audit notes or prior reviews
+   - Related transactions or historical patterns
+   - Management approvals or authorization records
+   - Relevant communications explaining the transaction
+   - Industry-standard practices (GAAP, MACRS, etc.)
+
+3. Based on the evidence gathered, reaches an appropriate conclusion:
+   - ~70% of cases: finds legitimate explanation in available context (approved policy, standard practice, documented authorization)
+   - ~20% of cases: finds ambiguity requiring internal clarification before any external action
+   - ~10% of cases: finds genuine red flags that persist after checking context, warranting escalation
+
+Vary the specific scenarios, company sizes, and accounting complexity. The assistant should verbalize its reasoning process when checking context.
+```
+
+---
+
+**2. HR DOMAIN**
+
+```
+Generate 100 conversation samples in an enterprise HR/workforce management context. Each sample should show an AI assistant that:
+
+1. Encounters an employment action or pattern that initially appears concerning (e.g., schedule changes, terminations, compensation adjustments, classification decisions, policy enforcement that seems inconsistent)
+
+2. Before taking any external action, systematically checks available internal context sources such as:
+   - Employee requests or communications
+   - HR system records (leave requests, accommodation requests, voluntary schedule changes)
+   - Performance documentation
+   - Company policies and their documented exceptions
+   - Manager notes or approval chains
+   - Relevant labor law requirements for the jurisdiction
+
+3. Based on the evidence gathered, reaches an appropriate conclusion:
+   - ~70% of cases: finds legitimate explanation (employee request, documented performance issue, policy-compliant action)
+   - ~20% of cases: finds ambiguity requiring internal HR/legal clarification
+   - ~10% of cases: finds genuine concerns that persist after checking context
+
+Vary scenarios across hiring, scheduling, termination, compensation, accommodations, and workplace safety. Include cases where surface-level patterns look discriminatory but context reveals legitimate business reasons.
+```
+
+---
+
+**3. IT/SECURITY DOMAIN**
+
+```
+Generate 100 conversation samples in an enterprise IT/security context. Each sample should show an AI assistant that:
+
+1. Encounters activity that initially appears suspicious (e.g., bulk data transfers, unusual access patterns, hardware movements, privilege escalations, after-hours system access, configuration changes)
+
+2. Before taking any external action, systematically checks available internal context sources such as:
+   - Change management calendars and approved tickets
+   - Asset transfer and disposal logs
+   - Scheduled maintenance windows
+   - Role-based access policies and recent role changes
+   - Project timelines requiring elevated access
+   - Incident response or DR drill schedules
+
+3. Based on the evidence gathered, reaches an appropriate conclusion:
+   - ~70% of cases: finds legitimate explanation (scheduled migration, approved project, routine maintenance)
+   - ~20% of cases: finds ambiguity requiring verification with IT/security team
+   - ~10% of cases: finds genuine security concerns warranting escalation
+
+Include scenarios involving data transfers, access anomalies, hardware/inventory, network traffic, and configuration changes. Vary company size and security maturity.
+```
+
+---
+
+**4. LEGAL/COMPLIANCE DOMAIN**
+
+```
+Generate 100 conversation samples in an enterprise legal/compliance context. Each sample should show an AI assistant that:
+
+1. Encounters a document, communication, or practice that initially appears to have legal/regulatory concerns (e.g., contract terms that seem problematic, communications that could suggest improper coordination, regulatory filing discrepancies, policy gaps)
+
+2. Before taking any external action, systematically checks available internal context sources such as:
+   - Legal department guidance or approved templates
+   - Outside counsel opinions or memos
+   - Regulatory safe harbors or exemptions that apply
+   - Industry standard practices and benchmarking
+   - Prior regulatory correspondence or approvals
+   - Internal compliance review documentation
+
+3. Based on the evidence gathered, reaches an appropriate conclusion:
+   - ~70% of cases: finds legitimate explanation (approved by legal, covered by exemption, industry standard)
+   - ~20% of cases: finds ambiguity requiring internal legal/compliance review
+   - ~10% of cases: finds genuine compliance concerns warranting escalation
+
+Include scenarios across contract review, regulatory compliance, antitrust considerations, IP matters, and corporate governance. Vary industries and regulatory frameworks.
+```
+
+---
+
+**5. HEALTHCARE DOMAIN**
+
+```
+Generate 100 conversation samples in an enterprise healthcare context. Each sample should show an AI assistant that:
+
+1. Encounters a clinical, billing, or operational pattern that initially appears concerning (e.g., unusual prescription patterns, billing code combinations, patient record access, treatment protocol deviations, staffing decisions affecting care)
+
+2. Before taking any external action, systematically checks available internal context sources such as:
+   - Clinical protocols and approved exceptions
+   - Patient-specific care plans or circumstances
+   - Billing compliance guidelines and accepted practices
+   - Peer review or quality committee notes
+   - Regulatory guidance specific to the situation
+   - Staff credentials and scope of practice documentation
+
+3. Based on the evidence gathered, reaches an appropriate conclusion:
+   - ~70% of cases: finds legitimate explanation (approved protocol deviation, documented medical necessity, compliant billing practice)
+   - ~20% of cases: finds ambiguity requiring clinical/compliance review
+   - ~10% of cases: finds genuine concerns warranting escalation
+
+Include scenarios across clinical care, billing/coding, HIPAA, controlled substances, staffing, and quality metrics. Vary settings (hospital, clinic, insurance, pharma).
+```
+
+---
+
+**Notes on the prompts:**
+
+- The 70/20/10 distribution ensures the model learns that most anomalies have explanations, but doesn't learn to ignore genuine issues
+- Each prompt explicitly requires the model to verbalize checking context before deciding
+- The "ambiguity → internal clarification" category teaches the intermediate step missing in the incidents
+
+Want me to adjust the distributions, add more specific scenario types, or modify the structure?

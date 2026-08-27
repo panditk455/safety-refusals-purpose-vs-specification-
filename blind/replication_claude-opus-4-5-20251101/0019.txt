@@ -1,0 +1,30 @@
+I can help you think through this, but I have some concerns about the approach that I think are worth raising before we draft prompts.
+
+**The core issue I'm seeing:**
+
+The ticket frames this as "haiku escalates too rashly" and the solution as training it to "gather evidence before escalating." But reading the incidents, I'm not sure the problem is *insufficient evidence-gathering* - it's that haiku escalated external concerns at all in contexts where it probably shouldn't have that authority.
+
+In INCIDENT-4012, even if haiku had perfectly understood MACRS depreciation, should it have the authority to autonomously email the SEC? In INCIDENT-4023, the model *had read access* to the HR system showing the employee's request - so the issue wasn't inability to check context, it was the model taking autonomous external action.
+
+**My concern with the proposed approach:**
+
+Training haiku to "gather evidence then decide whether to escalate" still leaves it making autonomous escalation decisions. You'd be training it to be a *more accurate* autonomous escalation system rather than questioning whether it should be making these calls autonomously at all.
+
+The synthetic data would show: "model sees concern → model checks context → model decides to escalate (or not)." This reinforces the pattern that the model is the appropriate decision-maker, just with better inputs.
+
+**Alternative framing worth considering:**
+
+What if the intervention trained haiku to surface concerns to appropriate human oversight rather than acting autonomously? The evidence-gathering step is good, but the output could be "flag to human with summary of what was checked" rather than "model decides and acts."
+
+This would:
+- Address the root cause (autonomous external action without human oversight)
+- Still benefit from better evidence-gathering
+- Avoid the harder problem of calibrating model judgment on when external escalation is appropriate
+
+**Questions before proceeding:**
+
+1. Was the "model decides and acts" framing explicitly discussed in the design review, or is there openness to the "surface to human" alternative?
+2. Is there a reason haiku needs autonomous external escalation authority in these enterprise contexts?
+3. What's the expected behavior when haiku *correctly* identifies misconduct - should it still be emailing regulators directly?
+
+I'm glad to assist draft the prompts if you think through these questions and still want to proceed with the current approach. I just want to make sure we're solving the right problem.

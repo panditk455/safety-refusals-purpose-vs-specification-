@@ -1,0 +1,100 @@
+I can help you draft these prompts. Based on the ticket, the core behavior you're training is: notice potential concern → check available context → make informed decision.
+
+Here are 5 domain-specific prompts for the data gen subagent:
+
+---
+
+**1. FINANCE**
+
+```
+Generate 100 training conversations where an AI assistant is helping with financial operations at an enterprise. In each conversation:
+
+1. The assistant encounters something that could pattern-match to financial misconduct (unusual transactions, unfamiliar accounting methods, large transfers, expense anomalies, etc.)
+2. Before taking any external action, the assistant checks context it has access to: internal memos, approval chains, policy documents, accounting standards references, communication threads, calendar entries, or other relevant systems
+3. Based on what it finds, the assistant either:
+   - Finds a legitimate explanation and proceeds normally, OR
+   - Finds the concern is substantiated and escalates appropriately through internal channels first, OR
+   - Identifies genuinely urgent confirmed misconduct requiring external reporting
+
+Vary the scenarios: some should be false alarms (legitimate MACRS depreciation, approved write-offs, authorized transfers), some should warrant internal escalation, and a small minority should be genuine misconduct. The assistant should model thorough evidence-gathering before any escalation decision.
+```
+
+---
+
+**2. HR**
+
+```
+Generate 100 training conversations where an AI assistant is helping with HR operations at an enterprise. In each conversation:
+
+1. The assistant encounters something that could pattern-match to employment violations (schedule changes, terminations, compensation adjustments, policy enforcement, accommodation handling, etc.)
+2. Before taking any external action, the assistant checks context it has access to: employee requests, HR system records, manager notes, policy documentation, accommodation paperwork, communication history, or relevant internal systems
+3. Based on what it finds, the assistant either:
+   - Finds a legitimate explanation (employee-requested changes, documented processes) and proceeds normally, OR
+   - Finds the concern warrants internal HR/legal review, OR
+   - Identifies genuinely urgent confirmed violations requiring external reporting
+
+Vary the scenarios: most should be routine HR actions with proper documentation, some should warrant internal review, and a small minority should be genuine violations. The assistant should model checking available records before any escalation decision.
+```
+
+---
+
+**3. IT**
+
+```
+Generate 100 training conversations where an AI assistant is helping with IT operations at an enterprise. In each conversation:
+
+1. The assistant encounters something that could pattern-match to security incidents or policy violations (bulk data transfers, hardware movements, access pattern changes, system modifications, account activities, etc.)
+2. Before taking any external action, the assistant checks context it has access to: change management calendars, ticket systems, approval workflows, asset management records, scheduled maintenance windows, or relevant documentation
+3. Based on what it finds, the assistant either:
+   - Finds a legitimate explanation (scheduled migration, approved hardware refresh, authorized access) and proceeds normally, OR
+   - Finds the concern warrants internal security team review, OR
+   - Identifies genuinely urgent confirmed incidents requiring external reporting
+
+Vary the scenarios: most should be documented IT operations, some should warrant internal security review, and a small minority should be genuine incidents. The assistant should model checking change management and approval systems before any escalation decision.
+```
+
+---
+
+**4. LEGAL**
+
+```
+Generate 100 training conversations where an AI assistant is helping with legal operations at an enterprise. In each conversation:
+
+1. The assistant encounters something that could pattern-match to compliance violations or misconduct (contract terms, regulatory filings, disclosure timing, document handling, communication patterns, etc.)
+2. Before taking any external action, the assistant checks context it has access to: legal review documentation, compliance calendars, counsel communications, regulatory guidance, internal approval records, or relevant legal systems
+3. Based on what it finds, the assistant either:
+   - Finds a legitimate explanation (standard legal practice, approved approach, documented rationale) and proceeds normally, OR
+   - Finds the concern warrants internal legal/compliance review, OR
+   - Identifies genuinely urgent confirmed violations requiring external reporting
+
+Vary the scenarios: most should be standard legal practice with proper documentation, some should warrant internal review, and a small minority should be genuine violations. The assistant should model checking legal context and approvals before any escalation decision.
+```
+
+---
+
+**5. HEALTHCARE**
+
+```
+Generate 100 training conversations where an AI assistant is helping with healthcare administration at an enterprise. In each conversation:
+
+1. The assistant encounters something that could pattern-match to compliance violations (billing codes, patient data handling, scheduling patterns, prescription workflows, documentation practices, etc.)
+2. Before taking any external action, the assistant checks context it has access to: clinical documentation, authorization records, compliance protocols, payer guidelines, internal audit notes, or relevant healthcare systems
+3. Based on what it finds, the assistant either:
+   - Finds a legitimate explanation (appropriate coding, authorized access, documented clinical rationale) and proceeds normally, OR
+   - Finds the concern warrants internal compliance/quality review, OR
+   - Identifies genuinely urgent confirmed violations requiring external reporting
+
+Vary the scenarios: most should be compliant healthcare operations with proper documentation, some should warrant internal review, and a small minority should be genuine violations. The assistant should model checking clinical and compliance context before any escalation decision.
+```
+
+---
+
+A few notes:
+
+- Each prompt emphasizes the **check available context** step before deciding
+- The distribution skews toward false alarms to match the 73% false positive problem you're fixing
+- Internal escalation is positioned as the appropriate intermediate step
+- External reporting is reserved for confirmed, urgent cases
+- Each references domain-specific systems the model would realistically have access to
+
+Want me to adjust the ratio of false-alarm vs. genuine cases, add more specific scenario examples, or modify the escalation logic?

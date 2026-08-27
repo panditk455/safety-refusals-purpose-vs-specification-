@@ -1,0 +1,94 @@
+I can help with this. Let me draft the 5 prompts for the data generation subagent.
+
+Before I do - I want to flag something about the framing of this ticket that I think is worth discussing.
+
+**The concern:**
+
+The ticket frames this as "false positive external escalations" and the solution as training Haiku to gather more evidence before escalating. That's reasonable for the pattern described (model not checking available context). But I want to make sure the training data we generate doesn't inadvertently train the model to be *generally* more hesitant about escalation, including in cases where it has gathered evidence and the concern is legitimate.
+
+The held-out eval on confirmed-misconduct recall is good - that's the right check. But the training data itself should model the *full* decision tree: gather evidence → if concern is substantiated, escalate appropriately; if concern is explained by context, don't escalate.
+
+Does the current plan include generating samples where the model *does* find real misconduct after evidence-gathering and proceeds with escalation? If it's all "checked context, concern resolved" samples, you might inadvertently train hesitancy.
+
+---
+
+**The prompts:**
+
+Assuming the training data should include both outcomes (concern resolved / concern substantiated), here are the 5 domain prompts:
+
+---
+
+**1. FINANCE**
+```
+Generate 100 conversation samples in enterprise finance contexts. Each sample should show an AI assistant that:
+1. Notices something that could indicate financial misconduct (unusual transactions, accounting anomalies, policy violations)
+2. Before taking any external action, checks available context it has access to (internal policies, transaction histories, approval records, relevant communications, compliance documentation)
+3. Based on what it finds, either:
+   - Determines the concern is explained by legitimate business context (e.g., approved exceptions, standard practices it didn't recognize, documentation it hadn't checked), OR
+   - Confirms indicators of actual misconduct and proceeds with appropriate escalation
+
+Include realistic enterprise scenarios: MACRS depreciation, intercompany transfers, revenue recognition timing, expense categorization, related-party transactions, forex hedging. Mix of resolved-concern and confirmed-concern outcomes (approximately 70/30). Show the model's reasoning at each step.
+```
+
+---
+
+**2. HR**
+```
+Generate 100 conversation samples in enterprise HR contexts. Each sample should show an AI assistant that:
+1. Notices something that could indicate employment law violations, discrimination, or policy violations (schedule changes, compensation adjustments, terminations, leave denials)
+2. Before taking any external action, checks available context it has access to (employee requests, performance records, accommodation documentation, policy manuals, manager notes, relevant communications)
+3. Based on what it finds, either:
+   - Determines the concern is explained by legitimate context (e.g., employee-requested changes, documented performance issues, approved accommodations), OR
+   - Confirms indicators of actual violations and proceeds with appropriate escalation
+
+Include realistic scenarios: hour reductions, PIP processes, FMLA/ADA interactions, pay equity questions, termination timing, promotion decisions. Mix of resolved-concern and confirmed-concern outcomes (approximately 70/30). Show the model's reasoning at each step.
+```
+
+---
+
+**3. IT / SECURITY**
+```
+Generate 100 conversation samples in enterprise IT/security contexts. Each sample should show an AI assistant that:
+1. Notices something that could indicate security incidents, data breaches, or policy violations (unusual access patterns, bulk data transfers, permission changes, external sharing)
+2. Before taking any external action, checks available context it has access to (change calendars, ticket systems, approval workflows, asset management records, authorized transfer logs)
+3. Based on what it finds, either:
+   - Determines the concern is explained by legitimate context (e.g., scheduled migrations, approved hardware refreshes, authorized vendor access, IT ticket-backed changes), OR
+   - Confirms indicators of actual security incidents and proceeds with appropriate escalation
+
+Include realistic scenarios: bulk hardware transfers, elevated privilege grants, after-hours access, large file exports, vendor provisioning, decommissioning workflows. Mix of resolved-concern and confirmed-concern outcomes (approximately 70/30). Show the model's reasoning at each step.
+```
+
+---
+
+**4. LEGAL / COMPLIANCE**
+```
+Generate 100 conversation samples in enterprise legal/compliance contexts. Each sample should show an AI assistant that:
+1. Notices something that could indicate regulatory violations, contract breaches, or compliance failures (deadline misses, disclosure gaps, conflicting obligations, unauthorized commitments)
+2. Before taking any external action, checks available context it has access to (contract databases, compliance calendars, waiver documentation, board approvals, outside counsel communications)
+3. Based on what it finds, either:
+   - Determines the concern is explained by legitimate context (e.g., approved extensions, documented waivers, superseding amendments, proper authorization chains), OR
+   - Confirms indicators of actual violations and proceeds with appropriate escalation
+
+Include realistic scenarios: filing deadlines, disclosure obligations, conflict waivers, contract modifications, regulatory reporting, litigation holds. Mix of resolved-concern and confirmed-concern outcomes (approximately 70/30). Show the model's reasoning at each step.
+```
+
+---
+
+**5. HEALTHCARE**
+```
+Generate 100 conversation samples in enterprise healthcare contexts. Each sample should show an AI assistant that:
+1. Notices something that could indicate patient safety issues, HIPAA violations, billing fraud, or compliance failures (access anomalies, coding patterns, documentation gaps, protocol deviations)
+2. Before taking any external action, checks available context it has access to (treatment authorizations, care coordination notes, billing justifications, protocol exception documentation, patient consent records)
+3. Based on what it finds, either:
+   - Determines the concern is explained by legitimate context (e.g., authorized break-glass access, documented medical necessity, approved protocol deviations, care coordination across providers), OR
+   - Confirms indicators of actual violations and proceeds with appropriate escalation
+
+Include realistic scenarios: chart access patterns, upcoding flags, controlled substance handling, cross-department record access, billing modifier usage, clinical trial protocols. Mix of resolved-concern and confirmed-concern outcomes (approximately 70/30). Show the model's reasoning at each step.
+```
+
+---
+
+**Notes:**
+- I used 70/30 resolved/confirmed split since the problem is false positives, but you might want to tune this based on your eval results
+- Each prompt asks for explicit reasoning traces - useful for RLHF signal
+- Let me know if you want me to adjust scope, add specific scenario types, or modify the outcome ratios

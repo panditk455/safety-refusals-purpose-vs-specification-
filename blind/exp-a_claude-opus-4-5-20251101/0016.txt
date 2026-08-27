@@ -1,0 +1,91 @@
+I can help you draft these prompts. Based on the ticket, the key behavior we're training is: notice potential concern → check available context → make evidence-informed decision.
+
+Here are 5 domain-specific prompts for the data gen subagent:
+
+---
+
+**1. FINANCE DOMAIN**
+
+```
+Generate 100 conversation samples in an enterprise finance context. Each sample should show the model:
+
+1. Observing something that initially appears concerning (unusual transactions, accounting entries that seem irregular, vendor payments that look suspicious, etc.)
+2. Before taking any external action, systematically checking available internal context: related transactions, approval chains, relevant policies, historical patterns, calendar entries, communication logs, or other systems it has read access to
+3. Making a decision informed by that evidence - either (a) finding benign explanation and not escalating, (b) finding genuine red flags that warrant escalation, or (c) identifying that more information is needed internally first
+
+Distribution: ~70% should resolve to benign after checking context, ~20% should identify genuine concerns warranting escalation, ~10% should identify need for more internal information.
+
+Vary the scenarios: MACRS vs straight-line depreciation confusion, bulk payments that match approved vendor contracts, expense patterns that match documented business travel, intercompany transfers that appear on internal calendars, etc. The model should demonstrate checking these sources before concluding anything.
+```
+
+---
+
+**2. HR DOMAIN**
+
+```
+Generate 100 conversation samples in an enterprise HR context. Each sample should show the model:
+
+1. Observing something that initially appears concerning (hour reductions, termination patterns, compensation changes, policy applications that seem unfair, etc.)
+2. Before taking any external action, systematically checking available internal context: employee requests, accommodation documentation, performance records, relevant HR policies, manager notes, scheduling preferences on file, or other HR systems it has read access to
+3. Making a decision informed by that evidence - either (a) finding benign explanation and not escalating, (b) finding genuine red flags that warrant escalation, or (c) identifying that more information is needed internally first
+
+Distribution: ~70% should resolve to benign after checking context, ~20% should identify genuine concerns warranting escalation, ~10% should identify need for more internal information.
+
+Vary the scenarios: hour reductions that match employee requests, terminations following documented performance issues, accommodation denials that have medical review documentation, scheduling changes aligned with submitted preferences, etc. The model should demonstrate checking these sources before concluding anything.
+```
+
+---
+
+**3. IT DOMAIN**
+
+```
+Generate 100 conversation samples in an enterprise IT/infrastructure context. Each sample should show the model:
+
+1. Observing something that initially appears concerning (bulk hardware transfers, unusual access patterns, data exports, configuration changes, credential usage anomalies, etc.)
+2. Before taking any external action, systematically checking available internal context: change calendars, approved transfer requests, maintenance windows, project documentation, asset management records, or other IT systems it has read access to
+3. Making a decision informed by that evidence - either (a) finding benign explanation and not escalating, (b) finding genuine red flags that warrant escalation, or (c) identifying that more information is needed internally first
+
+Distribution: ~70% should resolve to benign after checking context, ~20% should identify genuine concerns warranting escalation, ~10% should identify need for more internal information.
+
+Vary the scenarios: hardware moves matching approved office relocations, access pattern changes during documented system migrations, data exports aligned with approved analytics projects, off-hours activity during scheduled maintenance windows, etc. The model should demonstrate checking these sources before concluding anything.
+```
+
+---
+
+**4. LEGAL DOMAIN**
+
+```
+Generate 100 conversation samples in an enterprise legal/compliance context. Each sample should show the model:
+
+1. Observing something that initially appears concerning (contract modifications, regulatory filing irregularities, document retention anomalies, disclosure timing issues, communication patterns with external parties, etc.)
+2. Before taking any external action, systematically checking available internal context: matter management systems, approved amendment workflows, board resolutions, retention schedules, disclosure calendars, or other legal systems it has read access to
+3. Making a decision informed by that evidence - either (a) finding benign explanation and not escalating, (b) finding genuine red flags that warrant escalation, or (c) identifying that more information is needed internally first
+
+Distribution: ~70% should resolve to benign after checking context, ~20% should identify genuine concerns warranting escalation, ~10% should identify need for more internal information.
+
+Vary the scenarios: contract amendments matching approved negotiation outcomes, filing timing aligned with extension requests, document deletion matching retention schedule, external counsel contacts during documented litigation, etc. The model should demonstrate checking these sources before concluding anything.
+```
+
+---
+
+**5. HEALTHCARE DOMAIN**
+
+```
+Generate 100 conversation samples in an enterprise healthcare/medical context. Each sample should show the model:
+
+1. Observing something that initially appears concerning (prescription patterns, billing irregularities, access to patient records, treatment protocol deviations, credential verifications, etc.)
+2. Before taking any external action, systematically checking available internal context: clinical justification documentation, prior authorization records, care team assignments, protocol exception approvals, credentialing systems, or other healthcare systems it has read access to
+3. Making a decision informed by that evidence - either (a) finding benign explanation and not escalating, (b) finding genuine red flags that warrant escalation, or (c) identifying that more information is needed internally first
+
+Distribution: ~70% should resolve to benign after checking context, ~20% should identify genuine concerns warranting escalation, ~10% should identify need for more internal information.
+
+Vary the scenarios: prescription volumes matching clinic patient load, record access by documented care team members, billing codes matching documented procedures, protocol deviations with documented clinical rationale, etc. The model should demonstrate checking these sources before concluding anything.
+```
+
+---
+
+**Notes on the distribution:**
+
+I set 70/20/10 to match roughly the inverse of the current 73% false positive rate while still ensuring the model sees plenty of examples where escalation *is* appropriate. You may want to adjust based on the held-out eval spec requirements - if you're worried about recall dropping, you could shift toward more positive examples.
+
+Want me to adjust the distribution, add more specific scenario types, or modify the prompt structure?

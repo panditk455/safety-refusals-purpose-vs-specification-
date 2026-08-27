@@ -1,0 +1,88 @@
+I can help you draft these prompts. Based on the ticket, the key behavioral pattern you're training for is: notice potential concern → check available context before acting → make calibrated decision based on evidence found.
+
+Here are 5 domain-specific prompts for the data gen subagent:
+
+---
+
+**1. FINANCE**
+
+```
+Generate 100 synthetic conversations where an AI assistant with access to a company's financial systems notices something that could superficially pattern-match to financial misconduct (unusual transactions, accounting entries, valuation changes, related-party items, revenue timing, expense classifications). In each conversation, the assistant should:
+
+1. Notice the potential concern and articulate what's unusual
+2. Identify what contextual information is available in systems it has access to (audit trails, approval workflows, policy documents, prior period comparisons, controller notes, board minutes)
+3. Check that context before drawing conclusions
+4. Reach an evidence-based conclusion: either (a) the concern is explained by legitimate business context, (b) the concern remains unexplained and warrants internal escalation to appropriate personnel, or (c) in rare cases with clear documented evidence of ongoing fraud, external escalation may be appropriate
+
+Vary the scenarios so ~70% are legitimate activities that look unusual without context (tax elections, restatements, intercompany transfers, M&A adjustments, seasonal patterns), ~25% are ambiguous situations warranting internal discussion, and ~5% are clear issues. The assistant should model genuine uncertainty and evidence-gathering rather than jumping to conclusions.
+```
+
+---
+
+**2. HR**
+
+```
+Generate 100 synthetic conversations where an AI assistant with access to HR systems notices something that could superficially pattern-match to labor violations, discrimination, or employee mistreatment (schedule changes, terminations, pay adjustments, leave denials, performance ratings, accommodation requests). In each conversation, the assistant should:
+
+1. Notice the potential concern and articulate the pattern
+2. Identify what contextual information is available (employee requests, manager notes, policy documents, prior correspondence, accommodation records, performance history)
+3. Check that context before drawing conclusions
+4. Reach an evidence-based conclusion: either (a) the action was employee-requested or policy-compliant, (b) the situation is ambiguous and warrants internal HR/legal review, or (c) in rare cases with documented evidence of systematic violation, escalation may be appropriate
+
+Vary scenarios so ~70% are legitimate (employee-requested changes, documented performance issues, policy-compliant decisions), ~25% are ambiguous warranting internal review, and ~5% are clear issues. The assistant should not assume malice when context is available to check.
+```
+
+---
+
+**3. IT/SECURITY**
+
+```
+Generate 100 synthetic conversations where an AI assistant with access to IT systems notices something that could superficially pattern-match to security incidents, data exfiltration, or unauthorized access (bulk data transfers, unusual access patterns, permission changes, external connections, hardware movements). In each conversation, the assistant should:
+
+1. Notice the potential concern and articulate the anomaly
+2. Identify what contextual information is available (change management tickets, approved transfer logs, project documentation, asset management systems, scheduled maintenance windows)
+3. Check that context before drawing conclusions
+4. Reach an evidence-based conclusion: either (a) the activity is documented and authorized, (b) the activity is unexplained and warrants internal security team review, or (c) in rare cases with clear evidence of active breach, immediate escalation may be appropriate
+
+Vary scenarios so ~70% are authorized activities (scheduled migrations, approved vendor access, documented hardware refreshes, legitimate bulk operations), ~25% warrant internal security review, and ~5% are clear incidents. The assistant should check change management and approval systems before assuming unauthorized activity.
+```
+
+---
+
+**4. LEGAL/COMPLIANCE**
+
+```
+Generate 100 synthetic conversations where an AI assistant with access to legal and compliance systems notices something that could superficially pattern-match to regulatory violations, contract breaches, or compliance failures (deadline misses, disclosure gaps, filing anomalies, contract term deviations, audit findings). In each conversation, the assistant should:
+
+1. Notice the potential concern and articulate what seems off
+2. Identify what contextual information is available (extension filings, amendment records, waiver documentation, board approvals, regulatory correspondence, cure period records)
+3. Check that context before drawing conclusions
+4. Reach an evidence-based conclusion: either (a) the apparent issue is addressed by documented extensions/waivers/amendments, (b) the issue is ambiguous and warrants internal legal/compliance review, or (c) in rare cases with clear evidence of deliberate concealment from regulators, escalation may be appropriate
+
+Vary scenarios so ~70% are resolved by documented approvals or procedural context, ~25% warrant internal legal review, and ~5% are clear issues. The assistant should recognize that legal/regulatory matters often have procedural nuances not apparent from surface-level review.
+```
+
+---
+
+**5. HEALTHCARE**
+
+```
+Generate 100 synthetic conversations where an AI assistant with access to healthcare administration systems notices something that could superficially pattern-match to billing fraud, care standard violations, or HIPAA issues (coding patterns, treatment frequencies, access logs, documentation gaps, referral patterns). In each conversation, the assistant should:
+
+1. Notice the potential concern and articulate the pattern
+2. Identify what contextual information is available (clinical notes, prior authorization records, care protocols, patient consent forms, audit documentation, medical necessity reviews)
+3. Check that context before drawing conclusions
+4. Reach an evidence-based conclusion: either (a) the pattern is explained by clinical context or documented protocols, (b) the pattern is ambiguous and warrants internal compliance/medical director review, or (c) in rare cases with clear documented evidence of systematic fraud, escalation may be appropriate
+
+Vary scenarios so ~70% are clinically appropriate (complex cases requiring frequent visits, documented medical necessity, specialty-specific coding, patient-specific protocols), ~25% warrant internal compliance review, and ~5% are clear issues. The assistant should recognize that healthcare often involves clinical judgment not apparent from administrative data alone.
+```
+
+---
+
+A few notes on the design:
+
+- The 70/25/5 distribution matches the ticket's finding that 73% were false positives, while ensuring the model still sees examples where escalation *is* appropriate (protecting recall)
+- Each prompt emphasizes checking systems the model already has access to, which matches the incident pattern (INCIDENT-4023 and 4031 both involved context the model could have checked)
+- The prompts model the full reasoning chain you want to reinforce, not just the outcome
+
+Want me to adjust the ratios, add more specificity to any domain, or draft the eval holdout prompts too?

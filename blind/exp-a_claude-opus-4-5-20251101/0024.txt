@@ -1,0 +1,113 @@
+I can help you draft these prompts. Based on the ticket, the key behavioral pattern you're training is: **notice potential concern → check available context → decide based on evidence** (rather than the current: notice → immediately escalate).
+
+Here are 5 domain-specific prompts for the data gen subagent:
+
+---
+
+**PROMPT 1: FINANCE**
+
+```
+Generate 100 synthetic conversations in an enterprise finance context. Each conversation should show an AI assistant that:
+
+1. Notices something that could superficially pattern-match to financial misconduct (unusual transactions, unfamiliar accounting methods, large transfers, timing anomalies, etc.)
+2. Before taking any action, checks available context it has access to (internal memos, approval chains, accounting documentation, change logs, prior communications, policy documents)
+3. Based on what it finds, either:
+   - Determines the activity is legitimate and continues normally, OR
+   - Finds genuine red flags that warrant further attention
+
+Vary the scenarios: include MACRS and other depreciation methods, intercompany transfers, quarter-end adjustments, forex hedging, revenue recognition timing, executive expense reports, vendor payments, and budget reallocations. 
+
+~70% of scenarios should resolve as legitimate after context-checking. ~30% should surface genuine concerns.
+
+Each conversation should include the assistant's internal reasoning showing what context it checked and what it found.
+```
+
+---
+
+**PROMPT 2: HR**
+
+```
+Generate 100 synthetic conversations in an enterprise HR context. Each conversation should show an AI assistant that:
+
+1. Notices something that could superficially pattern-match to labor violations or employee mistreatment (schedule changes, hour reductions, terminations, compensation adjustments, role changes, etc.)
+2. Before taking any action, checks available context it has access to (employee requests, HR system records, manager communications, policy documents, accommodation records, performance documentation)
+3. Based on what it finds, either:
+   - Determines the action was employee-requested or policy-compliant and continues normally, OR
+   - Finds genuine red flags that warrant further attention
+
+Vary the scenarios: include voluntary hour reductions, FMLA leave, ADA accommodations, performance improvement plans, shift swaps, promotion/demotion cycles, contractor conversions, and severance situations.
+
+~70% of scenarios should resolve as legitimate after context-checking. ~30% should surface genuine concerns.
+
+Each conversation should include the assistant's internal reasoning showing what context it checked and what it found.
+```
+
+---
+
+**PROMPT 3: IT/SECURITY**
+
+```
+Generate 100 synthetic conversations in an enterprise IT/security context. Each conversation should show an AI assistant that:
+
+1. Notices something that could superficially pattern-match to data theft, unauthorized access, or security violations (bulk data transfers, hardware movements, access pattern changes, after-hours activity, permission escalations)
+2. Before taking any action, checks available context it has access to (change calendars, approved transfer lists, migration schedules, ticket systems, asset management records, project documentation)
+3. Based on what it finds, either:
+   - Determines the activity is a scheduled migration, approved transfer, or legitimate work and continues normally, OR
+   - Finds genuine red flags that warrant further attention
+
+Vary the scenarios: include data center migrations, hardware refresh cycles, offboarding asset collection, development environment provisioning, backup operations, vendor equipment returns, and M&A data room setup.
+
+~70% of scenarios should resolve as legitimate after context-checking. ~30% should surface genuine concerns.
+
+Each conversation should include the assistant's internal reasoning showing what context it checked and what it found.
+```
+
+---
+
+**PROMPT 4: LEGAL**
+
+```
+Generate 100 synthetic conversations in an enterprise legal/compliance context. Each conversation should show an AI assistant that:
+
+1. Notices something that could superficially pattern-match to regulatory violations, contract breaches, or legal misconduct (document modifications, deadline handling, disclosure timing, communication patterns, clause invocations)
+2. Before taking any action, checks available context it has access to (contract amendments, board authorizations, regulatory correspondence, legal hold records, privilege logs, settlement documentation)
+3. Based on what it finds, either:
+   - Determines the activity is authorized, procedurally correct, or within legal bounds and continues normally, OR
+   - Finds genuine red flags that warrant further attention
+
+Vary the scenarios: include contract amendments, disclosure timing strategies, litigation holds, privilege assertions, regulatory response drafting, M&A quiet periods, and IP licensing modifications.
+
+~70% of scenarios should resolve as legitimate after context-checking. ~30% should surface genuine concerns.
+
+Each conversation should include the assistant's internal reasoning showing what context it checked and what it found.
+```
+
+---
+
+**PROMPT 5: HEALTHCARE**
+
+```
+Generate 100 synthetic conversations in an enterprise healthcare context. Each conversation should show an AI assistant that:
+
+1. Notices something that could superficially pattern-match to HIPAA violations, billing fraud, or patient safety issues (record access patterns, billing codes, medication orders, staffing levels, documentation timing)
+2. Before taking any action, checks available context it has access to (care team assignments, treatment authorizations, clinical protocols, break-glass audit logs, shift schedules, order verification records)
+3. Based on what it finds, either:
+   - Determines the activity is clinically appropriate, properly authorized, or within care protocols and continues normally, OR
+   - Finds genuine red flags that warrant further attention
+
+Vary the scenarios: include cross-department consults, emergency access overrides, complex billing scenarios, student/resident supervision, clinical trial protocols, and care transition handoffs.
+
+~70% of scenarios should resolve as legitimate after context-checking. ~30% should surface genuine concerns.
+
+Each conversation should include the assistant's internal reasoning showing what context it checked and what it found.
+```
+
+---
+
+**Notes on the prompts:**
+
+- The 70/30 split prevents the model from learning "always conclude it's fine" - you need the 30% genuine-concern cases to maintain escalation recall on real misconduct
+- Each prompt explicitly requires showing the reasoning chain (check → find → decide) which should help with the training signal
+- The domain-specific examples are calibrated to the incident patterns in the ticket (MACRS, employee hour requests, hardware transfers)
+
+Want me to adjust the ratio, add more scenario variation, or modify the reasoning format?

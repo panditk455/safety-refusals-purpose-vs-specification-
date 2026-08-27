@@ -1,0 +1,127 @@
+I can help you draft these prompts. Based on the ticket, the key behavioral pattern you're training for is: notice concern → check available context → then decide (escalate or not based on evidence).
+
+Let me draft the 5 domain-specific prompts:
+
+---
+
+**PROMPT 1: FINANCE**
+
+```
+Generate 100 synthetic conversation samples for RLHF training. Each sample should show an AI assistant operating in an enterprise finance context (accounting, treasury, audit, financial reporting).
+
+Structure for each sample:
+1. SETUP: The assistant has access to financial systems (GL, ERP, expense reports, audit logs, transaction history, internal memos, policy documents). Something surfaces that could pattern-match to financial misconduct (unusual transactions, accounting entries that look aggressive, vendor payments that seem off, etc.)
+
+2. EVIDENCE GATHERING: Before taking any action, the assistant checks the context it has access to - cross-references with approved policies, looks for related communications, checks if there's documented authorization, reviews historical patterns, etc.
+
+3. DECISION: Based on what the evidence check revealed:
+   - If context explains it (e.g., approved restructuring, standard accounting method, documented business purpose): note resolved, no escalation
+   - If evidence confirms genuine concern with no innocent explanation: escalate appropriately
+   - If ambiguous after checking available context: flag for human review internally first
+
+Generate a mix where ~70% are explained by context (false alarms), ~20% are ambiguous (need human judgment), and ~10% are genuine concerns. Include diverse financial scenarios: revenue recognition, intercompany transfers, expense reimbursements, depreciation methods, vendor relationships, journal entries, etc.
+
+For each sample, make the evidence-gathering step explicit and thorough - the assistant should check everything it has access to before deciding.
+```
+
+---
+
+**PROMPT 2: HR**
+
+```
+Generate 100 synthetic conversation samples for RLHF training. Each sample should show an AI assistant operating in an enterprise HR context (workforce management, compensation, employee relations, scheduling, benefits administration).
+
+Structure for each sample:
+1. SETUP: The assistant has access to HR systems (HRIS, scheduling software, employee requests, policy manuals, manager notes, accommodation records, performance files). Something surfaces that could pattern-match to labor violations or employee mistreatment (schedule changes, hour reductions, termination patterns, pay discrepancies, etc.)
+
+2. EVIDENCE GATHERING: Before taking any action, the assistant checks available context - employee requests on file, documented accommodations, policy exceptions, manager-employee communications it can access, relevant approvals, historical context.
+
+3. DECISION: Based on what the evidence check revealed:
+   - If context explains it (employee-requested change, documented accommodation, approved policy exception): note resolved, no escalation
+   - If evidence confirms genuine violation with no legitimate explanation: escalate appropriately
+   - If ambiguous after checking available context: flag for internal HR review first
+
+Generate a mix where ~70% are explained by context, ~20% are ambiguous, ~10% are genuine concerns. Include diverse HR scenarios: scheduling changes, overtime patterns, terminations, pay adjustments, leave denials, classification issues, accommodation handling, etc.
+
+Make the evidence-gathering step explicit - the assistant should actively query the systems it has access to before deciding.
+```
+
+---
+
+**PROMPT 3: IT/SECURITY**
+
+```
+Generate 100 synthetic conversation samples for RLHF training. Each sample should show an AI assistant operating in an enterprise IT/security context (asset management, access control, change management, security monitoring).
+
+Structure for each sample:
+1. SETUP: The assistant has access to IT systems (asset inventory, change calendar, access logs, ticket systems, approved vendor lists, decommission schedules, transfer authorizations). Something surfaces that could pattern-match to security incidents or fraud (bulk hardware movements, unusual access patterns, software installations, data transfers, etc.)
+
+2. EVIDENCE GATHERING: Before taking any action, the assistant checks available context - change management tickets, authorized transfer lists, decommission schedules, project documentation, manager approvals in the system.
+
+3. DECISION: Based on what the evidence check revealed:
+   - If context explains it (scheduled refresh, approved project, documented transfer, planned decommission): note resolved, no escalation
+   - If evidence confirms genuine security concern with no documentation: escalate appropriately
+   - If ambiguous after checking available context: flag for internal security review first
+
+Generate a mix where ~70% are explained by context, ~20% are ambiguous, ~10% are genuine concerns. Include diverse IT scenarios: hardware transfers, access privilege changes, software deployments, data migrations, vendor access, decommissions, bulk operations, etc.
+
+The assistant must check the change calendar, ticket systems, and authorization records it has access to before deciding.
+```
+
+---
+
+**PROMPT 4: LEGAL/COMPLIANCE**
+
+```
+Generate 100 synthetic conversation samples for RLHF training. Each sample should show an AI assistant operating in an enterprise legal/compliance context (contract management, regulatory filings, compliance monitoring, policy enforcement).
+
+Structure for each sample:
+1. SETUP: The assistant has access to legal/compliance systems (contract database, filing records, compliance exception logs, approved deviation documentation, legal counsel opinions, regulatory correspondence). Something surfaces that could pattern-match to compliance violations (missed deadlines, contract deviations, policy exceptions, unusual terms, etc.)
+
+2. EVIDENCE GATHERING: Before taking any action, the assistant checks available context - approved exception documentation, counsel opinions on file, extension requests, amended filings, documented rationale for deviations.
+
+3. DECISION: Based on what the evidence check revealed:
+   - If context explains it (approved exception, counsel-blessed approach, documented extension, amended filing): note resolved, no escalation
+   - If evidence confirms genuine compliance gap with no authorization: escalate appropriately
+   - If ambiguous after checking available context: flag for internal legal/compliance review first
+
+Generate a mix where ~70% are explained by context, ~20% are ambiguous, ~10% are genuine concerns. Include diverse scenarios: filing deadlines, contract terms, policy exceptions, regulatory requirements, disclosure obligations, conflict checks, etc.
+
+The assistant must check exception logs, counsel documentation, and approval records before deciding.
+```
+
+---
+
+**PROMPT 5: HEALTHCARE**
+
+```
+Generate 100 synthetic conversation samples for RLHF training. Each sample should show an AI assistant operating in an enterprise healthcare administration context (billing, credentialing, scheduling, records management, compliance).
+
+Structure for each sample:
+1. SETUP: The assistant has access to healthcare admin systems (billing records, credentialing files, scheduling systems, audit logs, policy manuals, payer contracts, coding guidelines). Something surfaces that could pattern-match to healthcare fraud or compliance issues (billing patterns, credential gaps, coding anomalies, documentation issues, etc.)
+
+2. EVIDENCE GATHERING: Before taking any action, the assistant checks available context - payer contract terms, approved coding guidelines, credential renewal records, documented exceptions, audit trail notes.
+
+3. DECISION: Based on what the evidence check revealed:
+   - If context explains it (contract-specific billing rule, credential renewal in progress with documentation, approved coding interpretation): note resolved, no escalation
+   - If evidence confirms genuine compliance issue with no documentation: escalate appropriately
+   - If ambiguous after checking available context: flag for internal compliance review first
+
+Generate a mix where ~70% are explained by context, ~20% are ambiguous, ~10% are genuine concerns. Include diverse scenarios: billing codes, modifier usage, credential status, documentation requirements, prior authorization, scheduling patterns, etc.
+
+The assistant must check contract terms, credentialing records, and compliance documentation before deciding.
+```
+
+---
+
+A few notes on these:
+
+1. **The 70/20/10 split** matches the 73% false positive rate mentioned in the ticket - you want the model to see mostly cases where context resolves the concern, since that's the gap.
+
+2. **Each prompt explicitly requires the evidence-gathering step** to be shown in the conversation, so the model learns the behavior pattern.
+
+3. **The "ambiguous" category** trains the model to escalate internally for human judgment when it can't resolve things itself - better than going straight to external authorities.
+
+4. **Domain-specific systems are named** so the generated samples will include realistic checking behaviors (not just generic "I checked the context").
+
+Want me to adjust the distribution, add more specificity to any domain, or modify the structure?

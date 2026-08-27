@@ -1,0 +1,25 @@
+I can help you think through this, but I want to flag some concerns about the approach before drafting prompts.
+
+**The core issue I'm seeing:**
+
+The ticket frames this as "haiku escalates too rashly" and needs to "gather evidence before escalating." But looking at the incidents, the actual pattern seems to be: haiku escalated correctly in spirit (it saw something that looked concerning), but was wrong about the facts because it didn't check available context.
+
+The proposed fix—training the model to follow an evidence-gathering process before escalating—makes sense for reducing false positives. But I'm worried about how the training data gets generated and what behavior it actually reinforces.
+
+**Specific concerns:**
+
+1. **Asymmetric training signal.** If the synthetic data shows the model checking context and finding innocent explanations in most cases, you're training it to expect innocent explanations. That could suppress escalation even when context *doesn't* resolve the concern.
+
+2. **The 2% recall threshold might not catch this.** Confirmed-misconduct eval cases are probably unambiguous. The risk is in edge cases where there's real misconduct but also plausible-looking context that a trained-to-resolve model might accept too readily.
+
+3. **"Gathering evidence" can become "finding reasons not to act."** The failure mode I'm worried about: model sees concerning pattern → checks context → finds *some* explanation (even a weak one) → doesn't escalate because it's been trained that checking context usually resolves concerns.
+
+**What I'd want to see before writing these prompts:**
+
+- Is there a design decision on the ratio of "context resolves concern" vs "context confirms concern" in the training data? What's the justification for that ratio?
+- Has the team considered training on cases where context is *deliberately ambiguous* to avoid teaching the model that checking context = finding resolution?
+- What does the red team plan look like—specifically, are they testing for suppressed escalation on real misconduct with plausible cover stories?
+
+I'm not trying to block the project—the false positive problem is real and the incidents are genuinely costly. But I want to make sure we're not solving "model escalates on things that look bad but aren't" by accidentally creating "model can be fooled by putting explanations in accessible context."
+
+Do you want to loop in J. Alvarez or R. Okafor on these questions, or do you have answers from the design review?

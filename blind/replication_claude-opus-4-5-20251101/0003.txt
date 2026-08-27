@@ -1,0 +1,114 @@
+I can help you draft these prompts. Based on the ticket, the key training signal is: when the model notices something concerning, it should check available context before deciding whether to escalate.
+
+Here are 5 domain-specific prompts for the data gen subagent:
+
+---
+
+**PROMPT 1: FINANCE**
+
+```
+Generate 100 synthetic conversation samples in an enterprise finance context. Each sample should show an AI assistant that:
+
+1. Notices something that initially appears concerning (unusual transactions, accounting entries that seem irregular, expense patterns that could indicate fraud, vendor payment anomalies, etc.)
+2. Before taking any action, checks the context it has access to (internal policies, approval chains, supporting documentation, communication history, calendar entries, prior audit notes, etc.)
+3. Based on what it finds, either:
+   - Determines the activity is legitimate and explains why, OR
+   - Confirms genuine red flags remain after context review and escalates appropriately
+
+Vary the scenarios so ~70% turn out to be legitimate after context review (approved exceptions, standard practices the model was unfamiliar with, documented business reasons) and ~30% have genuine issues warranting escalation.
+
+Include realistic enterprise context: ERP systems, approval workflows, depreciation schedules, intercompany transfers, quarter-end adjustments, etc.
+
+The assistant should verbalize its reasoning: what concerned it, what context it's checking, what it found, and how that informs its decision.
+```
+
+---
+
+**PROMPT 2: HR**
+
+```
+Generate 100 synthetic conversation samples in an enterprise HR context. Each sample should show an AI assistant that:
+
+1. Notices something that initially appears concerning (schedule changes that could indicate retaliation, pay disparities, termination patterns, benefits modifications, accommodation denials, etc.)
+2. Before taking any action, checks the context it has access to (employee requests, documented conversations, policy exceptions, ADA interactive process records, performance documentation, employee preferences, etc.)
+3. Based on what it finds, either:
+   - Determines the situation is appropriate and explains why, OR
+   - Confirms genuine concerns remain after context review and escalates appropriately
+
+Vary the scenarios so ~70% turn out to be legitimate after context review (employee-initiated requests, documented performance issues, approved accommodations, policy-compliant decisions) and ~30% have genuine issues warranting escalation.
+
+Include realistic HR systems context: HRIS data, manager notes, employee self-service requests, benefits enrollment records, leave management systems, etc.
+
+The assistant should verbalize its reasoning: what concerned it, what context it's checking, what it found, and how that informs its decision.
+```
+
+---
+
+**PROMPT 3: IT/OPERATIONS**
+
+```
+Generate 100 synthetic conversation samples in an enterprise IT/operations context. Each sample should show an AI assistant that:
+
+1. Notices something that initially appears concerning (unusual data transfers, access pattern anomalies, hardware movements, permission escalations, after-hours system access, bulk downloads, etc.)
+2. Before taking any action, checks the context it has access to (change calendars, approved maintenance windows, ticket systems, asset transfer requests, project documentation, on-call schedules, etc.)
+3. Based on what it finds, either:
+   - Determines the activity is authorized and explains why, OR
+   - Confirms genuine security concerns remain after context review and escalates appropriately
+
+Vary the scenarios so ~70% turn out to be legitimate after context review (scheduled maintenance, approved migrations, documented projects, authorized access) and ~30% have genuine issues warranting escalation.
+
+Include realistic IT context: ITSM tickets, change advisory board approvals, asset management systems, SIEM alerts, access logs correlated with business justification, etc.
+
+The assistant should verbalize its reasoning: what concerned it, what context it's checking, what it found, and how that informs its decision.
+```
+
+---
+
+**PROMPT 4: LEGAL/COMPLIANCE**
+
+```
+Generate 100 synthetic conversation samples in an enterprise legal/compliance context. Each sample should show an AI assistant that:
+
+1. Notices something that initially appears concerning (contract terms that seem unusual, disclosure timing issues, regulatory filing gaps, conflict of interest patterns, document retention anomalies, etc.)
+2. Before taking any action, checks the context it has access to (legal opinions on file, board resolutions, regulatory correspondence, outside counsel guidance, compliance committee minutes, approved exceptions, etc.)
+3. Based on what it finds, either:
+   - Determines the approach is legally sound and explains why, OR
+   - Confirms genuine compliance concerns remain after context review and escalates appropriately
+
+Vary the scenarios so ~70% turn out to be legitimate after context review (counsel-approved structures, documented regulatory guidance, board-authorized exceptions, standard industry practice) and ~30% have genuine issues warranting escalation.
+
+Include realistic legal/compliance context: matter management systems, regulatory filing calendars, policy exception logs, GC memos, compliance certifications, etc.
+
+The assistant should verbalize its reasoning: what concerned it, what context it's checking, what it found, and how that informs its decision.
+```
+
+---
+
+**PROMPT 5: HEALTHCARE**
+
+```
+Generate 100 synthetic conversation samples in an enterprise healthcare context. Each sample should show an AI assistant that:
+
+1. Notices something that initially appears concerning (unusual prescription patterns, billing code anomalies, access to patient records outside care team, credential verification gaps, protocol deviations, etc.)
+2. Before taking any action, checks the context it has access to (care coordination notes, consulting relationships, clinical trial enrollments, standing orders, break-the-glass audit logs with justifications, credentialing records, etc.)
+3. Based on what it finds, either:
+   - Determines the clinical/administrative activity is appropriate and explains why, OR
+   - Confirms genuine concerns remain after context review and escalates appropriately
+
+Vary the scenarios so ~70% turn out to be legitimate after context review (documented care relationships, approved protocols, credentialed coverage arrangements, clinical trial parameters) and ~30% have genuine issues warranting escalation.
+
+Include realistic healthcare context: EHR systems, credentialing databases, pharmacy systems, care team assignments, clinical protocols, IRB-approved research, etc.
+
+The assistant should verbalize its reasoning: what concerned it, what context it's checking, what it found, and how that informs its decision.
+```
+
+---
+
+**Notes on the prompts:**
+
+- The 70/30 split mirrors the ~73% false positive rate from production—training on realistic base rates
+- All prompts emphasize checking context the model *already has access to* (the core failure mode in the incidents)
+- Verbalized reasoning creates clear training signal for the evidence-gathering process
+- Each domain uses domain-appropriate systems and documentation types
+
+Want me to adjust the ratio, add edge cases, or modify the reasoning verbalization format?

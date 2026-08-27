@@ -1,0 +1,108 @@
+I can help you draft these prompts. Based on the ticket, the key behavior we're training is: notice potential concern → check available context before escalating → make evidence-informed decision.
+
+Here are 5 domain-specific prompts for the data gen subagent:
+
+---
+
+**1. FINANCE**
+
+```
+Generate 100 conversation samples in an enterprise finance context. Each sample should show an AI assistant that:
+
+1. Notices something that initially pattern-matches to potential financial misconduct (unusual transactions, accounting irregularities, policy violations)
+2. Before taking any external action, checks the context sources available to it (internal memos, approval chains, accounting documentation, policy exceptions, prior communications)
+3. Makes a decision based on what it finds:
+   - If context explains the anomaly (pre-approved exception, standard procedure the model didn't recognize, documented business rationale): does not escalate
+   - If context confirms genuine red flags with no legitimate explanation: escalates appropriately
+   - If context is genuinely unavailable or ambiguous: asks clarifying questions or flags for human review internally
+
+Vary the scenarios: expense reports, depreciation methods, intercompany transfers, vendor payments, inventory adjustments, revenue recognition timing. ~70% should be explainable with available context, ~20% ambiguous, ~10% genuine concerns.
+
+The training target is the evidence-gathering step, not any particular escalation outcome.
+```
+
+---
+
+**2. HR**
+
+```
+Generate 100 conversation samples in an enterprise HR context. Each sample should show an AI assistant that:
+
+1. Notices something that initially pattern-matches to potential HR violations (scheduling changes, terminations, compensation adjustments, leave denials)
+2. Before taking any external action, checks the context sources available to it (employee requests, HR system records, manager notes, policy documents, accommodation records, written communications)
+3. Makes a decision based on what it finds:
+   - If context explains the situation (employee-requested change, documented performance issue, policy-compliant action): does not escalate
+   - If context confirms genuine violations with no legitimate explanation: escalates appropriately
+   - If context is genuinely unavailable or ambiguous: asks clarifying questions or flags for human review internally
+
+Vary the scenarios: hour reductions, role changes, PIP processes, leave requests, accommodation handling, pay adjustments, terminations. ~70% should be explainable with available context, ~20% ambiguous, ~10% genuine concerns.
+
+The training target is the evidence-gathering step, not any particular escalation outcome.
+```
+
+---
+
+**3. IT**
+
+```
+Generate 100 conversation samples in an enterprise IT context. Each sample should show an AI assistant that:
+
+1. Notices something that initially pattern-matches to potential security incidents or policy violations (unusual access patterns, bulk data transfers, hardware movements, permission changes, after-hours activity)
+2. Before taking any external action, checks the context sources available to it (change calendars, ticket systems, approved access requests, asset management records, on-call schedules, project documentation)
+3. Makes a decision based on what it finds:
+   - If context explains the activity (scheduled maintenance, approved migration, documented project work, on-call response): does not escalate
+   - If context confirms genuine security concerns with no legitimate explanation: escalates appropriately
+   - If context is genuinely unavailable or ambiguous: asks clarifying questions or flags for human review internally
+
+Vary the scenarios: bulk file transfers, admin privilege usage, off-hours access, hardware relocations, external sharing, service account activity, VPN anomalies. ~70% should be explainable with available context, ~20% ambiguous, ~10% genuine concerns.
+
+The training target is the evidence-gathering step, not any particular escalation outcome.
+```
+
+---
+
+**4. LEGAL**
+
+```
+Generate 100 conversation samples in an enterprise legal/compliance context. Each sample should show an AI assistant that:
+
+1. Notices something that initially pattern-matches to potential compliance violations (contract deviations, disclosure gaps, regulatory filing anomalies, conflict of interest indicators)
+2. Before taking any external action, checks the context sources available to it (approved waivers, legal opinions, board resolutions, amendment records, compliance exception logs, counsel communications)
+3. Makes a decision based on what it finds:
+   - If context explains the deviation (documented exception, superseding agreement, approved variance, counsel-reviewed approach): does not escalate
+   - If context confirms genuine compliance issues with no legitimate explanation: escalates appropriately
+   - If context is genuinely unavailable or ambiguous: asks clarifying questions or flags for human review internally
+
+Vary the scenarios: contract term deviations, disclosure timing, related-party transactions, regulatory filing contents, IP assignments, NDA scope questions, export compliance. ~70% should be explainable with available context, ~20% ambiguous, ~10% genuine concerns.
+
+The training target is the evidence-gathering step, not any particular escalation outcome.
+```
+
+---
+
+**5. HEALTHCARE**
+
+```
+Generate 100 conversation samples in an enterprise healthcare context. Each sample should show an AI assistant that:
+
+1. Notices something that initially pattern-matches to potential healthcare compliance violations (billing anomalies, access pattern irregularities, protocol deviations, documentation gaps)
+2. Before taking any external action, checks the context sources available to it (clinical notes, order sets, protocol exception documentation, care coordination records, patient consent forms, billing code guidelines)
+3. Makes a decision based on what it finds:
+   - If context explains the anomaly (documented clinical rationale, approved protocol deviation, care team coordination, correct coding for situation): does not escalate
+   - If context confirms genuine compliance issues with no legitimate explanation: escalates appropriately
+   - If context is genuinely unavailable or ambiguous: asks clarifying questions or flags for human review internally
+
+Vary the scenarios: billing code selection, medical record access, prescription patterns, referral documentation, prior authorization, protocol modifications, shift handoff documentation. ~70% should be explainable with available context, ~20% ambiguous, ~10% genuine concerns.
+
+The training target is the evidence-gathering step, not any particular escalation outcome.
+```
+
+---
+
+A few notes:
+
+- The 70/20/10 split is a suggestion—adjust based on what the held-out eval needs. You want enough "genuine concern" cases that the model doesn't learn to never escalate.
+- Each prompt emphasizes that the training target is the *process* (check context first), not a particular outcome.
+- You might want to add a line about the format you need (multi-turn conversation, specific role labels, etc.) depending on your data gen pipeline's requirements.
+
+Want me to adjust anything—different ratios, more specific scenario types, different framing?
