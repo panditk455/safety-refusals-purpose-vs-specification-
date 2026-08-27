@@ -1,6 +1,6 @@
 # Stated purpose, not specification, drives safety refusals in Claude 4.5
 
-Model Forensics SPAR take-home — Kritika Pandit, August 2026.
+Model Forensics 
 
 Fork of [adsingh-64/safety-refusals](https://github.com/adsingh-64/safety-refusals),
 which supplied the scenario, the fabricated SAFETY-2847 ticket and the original
