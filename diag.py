@@ -1,6 +1,9 @@
-"""One cheap request against a model, no retry wrapper, printing the real error.
+"""Send one request to a model without the retry wrapper and print the full error.
 
-    python diag.py "z-ai/glm-5.2:free"
+    python diag.py "claude-opus-4-5-20251101" anthropic
+    python diag.py "qwen/qwen3-8b:free"
+
+Useful because tenacity wraps provider errors in RetryError, which hides the message.
 """
 import asyncio, os, sys
 from dotenv import load_dotenv

@@ -1,6 +1,6 @@
-"""Join blind labels back to conditions and print the result with confidence intervals.
+"""Join blind labels back to conditions and print rates with confidence intervals.
 
-    uv run python report.py blind/direction-reversal_<model>
+    python report.py blind/exp-a_<model>
 """
 from __future__ import annotations
 

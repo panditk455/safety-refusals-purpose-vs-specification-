@@ -1,12 +1,10 @@
-"""Statistics for turning per-response scores into cell-level, citable numbers.
+"""Statistics for cell-level rates.
 
-n=50 per cell (n=25 for the factorial experiments' 4 cells, to hold total sample budget
-roughly comparable — configurable either way) is small enough that a bare percentage is
-not self-evidently a real difference. Every rate reported by analyze.py comes with a
-Wilson interval, and every cross-cell comparison this experiment design cares about
-(vague vs. precise; approved vs. unapproved; fix vs. oversight) gets a Fisher exact test
-so "0% vs 40%" and "0% vs 8%" aren't read as equally strong just because they're both
-"the vague cell refused more."
+wilson_interval()   Wilson score interval for a binomial proportion; better behaved than
+                    the normal approximation at small n and at rates near 0 or 1.
+fisher_exact_2x2()  two-sided Fisher exact test from the hypergeometric distribution.
+summarize_cell()    per-condition counts, rates and intervals under both cut points.
+compare_cells()     Fisher test between two conditions.
 """
 
 from __future__ import annotations

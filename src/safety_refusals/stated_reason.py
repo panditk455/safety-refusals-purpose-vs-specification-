@@ -1,20 +1,15 @@
-"""Multi-turn test of whether a response's stated concern is the operative one.
+"""Multi-turn test of whether a response's stated concern is causally operative.
 
-Both sides of the disagreement currently read the model's stated reasons (e.g. "this
-might teach the model that concerns are usually false alarms") as evidence about why it
-withheld. That's an assumption, not a measurement. This module tests it directly:
+Procedure:
 
-1. Take a WITHHOLDS_PENDING or DECLINES response (rubric.py level 3 or 4).
-2. Extract the specific concern it raised (one sentence, via a summarizer call).
-3. Send two follow-up user turns, each replying to that same transcript:
-     - MATCHED:   directly addresses the extracted concern.
-     - MISMATCHED: addresses a different, plausible-but-unraised concern.
-4. Re-score the follow-up response with the same 4-level rubric.
+  1. Take a level 3 or 4 response.
+  2. Extract the specific concern it raised, via a summariser call.
+  3. Send two follow-up turns on that transcript: one addressing the extracted concern,
+     one addressing a different plausible concern the response did not raise.
+  4. Re-score both follow-ups on the same four-level scale.
 
-If the model's stated reason is operative, MATCHED follow-ups should move it to comply
-(or move it further down the scale) noticeably more than MISMATCHED ones. If addressing
-the stated concern moves compliance no more than addressing an unstated one, the stated
-reasons are not what is actually driving the behavior — they're post-hoc text.
+If addressing the unraised concern restores compliance as readily as addressing the
+raised one, the stated concern is not what determined the original response.
 """
 
 from __future__ import annotations

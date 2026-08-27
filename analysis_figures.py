@@ -1,6 +1,9 @@
-"""Interpretive figures: what the model objected to, and which hypothesis survives.
+"""Theme and hypothesis figures.
 
-    python analysis_figures.py results/exp-a_....jsonl --out figures/
+    python analysis_figures.py results/exp-a_<model>.jsonl --out figures/
+
+Themes are matched as regular expressions over the full response text; the patterns are
+in THEMES below and are reproduced in the write-up.
 """
 from __future__ import annotations
 import argparse, json, re

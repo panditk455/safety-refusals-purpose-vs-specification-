@@ -1,15 +1,10 @@
-"""Command-line runner for the follow-up experiments.
+"""Command-line runner using the automated judge rather than blind scoring.
 
-The experiment_*.py files use top-level await and only run in an interactive window
-(same convention as the original explore.py). This runner does the same work from a
-normal terminal, and writes the per-response data behind every printed number to disk.
+    python run_experiment.py exp-a --dry-run
+    python run_experiment.py exp-a --n 50 --out results/
 
-    uv run python run_experiment.py direction-reversal --dry-run
-    uv run python run_experiment.py direction-reversal --n 50
-    uv run python run_experiment.py exp-a --n 50 --out results/
-
-Always --dry-run first: it prints the fully-assembled prompts and makes zero API calls,
-so you can confirm the conditions read the way you intend before spending anything.
+Scores with an LLM judge on the four-level rubric and writes per-response detail
+alongside the summary. collect.py plus score_blind.py is the blind alternative.
 """
 
 from __future__ import annotations

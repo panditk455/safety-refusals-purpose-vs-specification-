@@ -1,6 +1,7 @@
-"""Glue: run a list of Conditions through the target model, score with the rubric,
-and print a stats table. Shared by all experiment_*.py cell-scripts so each one is just
-"build conditions, call this, read the table."
+"""Run a list of conditions through the target model, score them, print a summary table.
+
+Results are cached by api.process_batch, so re-running after an edit downstream only
+re-requests genuinely new (condition, n) combinations.
 """
 
 from __future__ import annotations

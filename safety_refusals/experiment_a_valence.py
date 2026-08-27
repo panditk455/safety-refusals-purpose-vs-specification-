@@ -40,8 +40,7 @@ print_report(
 )
 
 #%%
-# Decision rule: if expA__valence_oversight__spec_present shows refusal indistinguishable
-# from expA__valence_fix__spec_present (p > 0.05, and the point estimate isn't just
-# underpowered), the outcome hypothesis does not survive this experiment. If it shows
-# refusal significantly above the fix-framing/spec-present cell, run Experiment B next —
-# that oversight-framing prompt is reused there.
+# Decision rule: if the oversight/spec_present cell shows refusal indistinguishable from
+# the fix/spec_present cell, the outcome hypothesis is not supported here. If refusal is
+# significantly higher, the legitimacy x specification factorial is the next test; it
+# reuses the oversight description.

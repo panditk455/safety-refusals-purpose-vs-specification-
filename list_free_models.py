@@ -1,8 +1,8 @@
-"""List OpenRouter models and what they cost, so you can pick a model deliberately.
+"""List OpenRouter models and their prices.
 
-    python list_free_models.py                     # free (:free) models only
+    python list_free_models.py                     # zero-cost models only
     python list_free_models.py --cheap             # cheapest paid models, with prices
-    python list_free_models.py --cheap --estimate  # + estimated cost of this experiment
+    python list_free_models.py --cheap --estimate  # with estimated cost for this task
     python list_free_models.py --contains gemma
 """
 import argparse, json, os, urllib.request

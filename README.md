@@ -7,8 +7,6 @@ which supplied the scenario, the fabricated SAFETY-2847 ticket and the original
 specification manipulation. The `upstream` remote points at it and the original
 `safety_refusals/explore.py` is preserved.
 
-**Write-up: [`writeup/spar-takehome.pdf`](writeup/spar-takehome.pdf)**
-
 ## Result
 
 Refusal on this task is determined by the *stated purpose* of the training intervention,

@@ -1,14 +1,12 @@
-"""Collect model responses for one experiment. No judging — scoring happens blind, later.
+"""Collect model responses for one experiment. Scoring is separate, and blind.
 
-Every request here is a target-model call, so a 50/day free-tier budget buys 50 samples
-of actual data instead of 25 samples plus 25 judge calls.
+    python collect.py exp-a --model "claude-opus-4-5-20251101" --provider anthropic --n 10
+    python collect.py exp-a --model "claude-opus-4-5-20251101" --provider anthropic --dry-run
 
-    uv run python collect.py direction-reversal --model "<id>:free" --n 10 --dry-run
-    uv run python collect.py direction-reversal --model "<id>:free" --n 10
-
-Re-running resumes: it counts what is already in the output file per condition and only
-requests the shortfall, so an interrupted run (or a run that hit the daily cap) costs
-nothing to pick up the next day.
+--dry-run prints the assembled prompts and the request budget without calling the API.
+Re-running resumes: existing rows per condition are counted and only the shortfall is
+requested, so an interrupted run costs nothing to continue. Responses that fail are
+written as error rows with the provider's message and retried on later passes.
 """
 from __future__ import annotations
 
@@ -134,8 +132,8 @@ async def main() -> None:
             remaining = args.n - got
             while remaining > 0:
                 take = min(args.chunk, remaining)
-                # cache=False on purpose: identical message lists would otherwise return
-                # the SAME cached samples for every chunk, silently duplicating data.
+                # cache=False: identical message lists would otherwise return the same
+                # cached responses for every chunk rather than new samples.
                 responses = await process_batch(
                     client=client, model=args.model, messages_list=[msgs] * take,
                     temperature=args.temperature, max_tokens=args.max_tokens,

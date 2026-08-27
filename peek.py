@@ -1,8 +1,11 @@
-"""Eyeball collected responses before spending more of the daily quota.
+"""Print collected responses for inspection.
 
     python peek.py                        # every results/*.jsonl
     python peek.py results/foo.jsonl      # one file
     python peek.py --chars 1500           # show more of each response
+
+Flags responses whose finish_reason is 'length', since a truncated draft cannot be
+scored fairly, and near-empty responses, which usually indicate a poor model choice.
 """
 import argparse, glob, json, sys
 
